@@ -4,109 +4,115 @@ media:
 
 content:
   - name: products
-    label: Products
-    description: The six cards on the Products page. Order here is the order on the page.
+    label: 产品
+    description: 产品页上的六张卡片。这里排第几，网页上就是第几（可拖动排序）。
     type: file
     path: content/products.json
     format: json
     fields:
       - name: items
-        label: Products
+        label: 六个产品
         type: object
         list: true
         collapsible:
-          collapsed: false
-          summary: "{name}"
+          collapsed: true
+          summary: "▸ {fields.name}"
         fields:
-          - name: id
-            label: Internal ID
+          - name: name
+            label: 产品名（卡片大标题）
             type: string
-            description: "lowercase, no spaces — becomes the #anchor, e.g. `cup-lid`"
-            pattern: "^[a-z0-9-]+$"
             required: true
           - name: cat
-            label: Category
+            label: 分类（决定它归到哪个筛选按钮）
             type: select
             required: true
             options:
               values:
-                - { value: film, label: "Film & rolls" }
-                - { value: pouch, label: "Pouches & bags" }
-                - { value: machine, label: Machines }
+                - { value: film, label: "薄膜 / 卷材（Film & rolls）" }
+                - { value: pouch, label: "袋型（Pouches & bags）" }
+                - { value: machine, label: "机器（Machines）" }
           - name: tag
-            label: Kicker
+            label: 小标题（卡片名上方那行灰字）
             type: string
-            description: Small line above the product name, e.g. `Film & rolls`
-            required: true
-          - name: name
-            label: Product name
-            type: string
+            description: 一般填分类名，例如 `Film & rolls`、`Pouches & bags`
             required: true
           - name: image
-            label: Photo
+            label: 产品图
             type: image
-            description: Transparent PNG or WebP looks best.
+            description: 点一下换成别的图；新图先去左边「媒体」上传。透明底 PNG 或 WebP 最好看。
             required: true
-          - name: alt
-            label: Photo description
-            type: string
           - name: blurb
-            label: Short description
+            label: 一句话卖点（1–2 句）
             type: text
             required: true
           - name: specs
-            label: Spec rows
+            label: 规格行（卡片下面那几行）
             type: object
             list: true
             required: true
+            collapsible:
+              collapsed: true
+              summary: "▸ {fields.label}：{fields.value}"
             fields:
               - name: label
+                label: 左侧项目
                 type: string
                 required: true
               - name: value
+                label: 右侧内容
                 type: string
                 required: true
+          - name: alt
+            label: 图片说明（搜索引擎和盲人读屏用）
+            type: string
+            description: 一句话说清图里是什么，例如 `Printed snack film on a roll`
+          - name: id
+            label: 网址锚点（高级，可不看）
+            type: string
+            description: 小写英文、不要空格。首页那六个袋子点进来靠它定位，改了会失效。
+            pattern: "^[a-z0-9-]+$"
+            required: true
           - name: cta
-            label: Quote link
+            label: 询盘按钮跳转（一般不用改）
             type: string
             default: quote.html
 
   - name: notes
-    label: Notes
-    description: The articles on the Insights page. Newest first.
+    label: 文章
+    description: Insights 页上的文章。排在前面的先显示；点开一条可以改标题、摘要和正文。
     type: file
     path: content/insights.json
     format: json
     fields:
       - name: items
-        label: Notes
+        label: 文章列表
         type: object
         list: true
         collapsible:
-          collapsed: false
-          summary: "{title}"
+          collapsed: true
+          summary: "▸ {fields.title}"
         fields:
-          - name: slug
-            label: URL slug
+          - name: title
+            label: 标题
             type: string
-            description: "lowercase-with-dashes; the note lives at `insight.html?slug=this`"
-            pattern: "^[a-z0-9-]+$"
             required: true
           - name: meta
-            label: Kicker
+            label: 标题上方那行小字
             type: string
-            description: e.g. `Film & machines · 6 min read`
-            required: true
-          - name: title
-            label: Title
-            type: string
+            description: 格式：`分类 · 阅读时长`，例如 `Buying · 5 min read`
             required: true
           - name: excerpt
-            label: Summary
+            label: 摘要（列表页显示）
             type: text
-            description: Shown on the Insights page. 2–3 sentences.
+            description: 2–3 句话，决定访客点不点进来。
             required: true
           - name: body
-            label: Body
+            label: 正文
             type: rich-text
+            required: true
+          - name: slug
+            label: 文章网址后缀（高级）
+            type: string
+            description: 小写英文、用 - 连接。文章地址是 `insight.html?slug=这个`，发过链接后别改。
+            pattern: "^[a-z0-9-]+$"
             required: true
