@@ -1,0 +1,100 @@
+{
+  "items": [
+    {
+      "id": "film-roll",
+      "cat": "film",
+      "tag": "Film & rolls",
+      "name": "Printed roll film",
+      "image": "assets/prod-roll-film.webp",
+      "alt": "Printed snack film on a roll, unwinding",
+      "blurb": "Gravure-printed roll film for snack, liquid and powder lines. Made to your artwork, slit to your machine, with the sealant matched to your jaws.",
+      "specs": [
+        { "label": "Use", "value": "snack · liquid · powder" },
+        { "label": "Structure", "value": "PET/PE · PET/AL/PE" },
+        { "label": "Print", "value": "up to 8 colours" },
+        { "label": "Max width", "value": "500 mm" },
+        { "label": "MOQ", "value": "flexible — by material" }
+      ],
+      "cta": "quote.html?s=printed-roll-film"
+    },
+    {
+      "id": "cup-lid",
+      "cat": "film",
+      "tag": "Film & rolls",
+      "name": "Cup lidding film",
+      "image": "assets/prod-cup-lid.webp",
+      "alt": "Printed cup lidding film roll for jelly cups",
+      "blurb": "Heat-seal roll film for jelly cups and trays — printed and pre-cut to your die. This is the format we have run longest.",
+      "specs": [
+        { "label": "Cups", "value": "PET · PE · PS · PP" },
+        { "label": "Format", "value": "roll or pre-cut lid" },
+        { "label": "Use", "value": "jelly · dessert · sauce" },
+        { "label": "Max width", "value": "500 mm" }
+      ],
+      "cta": "quote.html?s=cup-lid-film"
+    },
+    {
+      "id": "spout-pouch",
+      "cat": "pouch",
+      "tag": "Pouches & bags",
+      "name": "Stand-up spout pouch",
+      "image": "assets/prod-spout-pouch.webp",
+      "alt": "Stand-up spout pouch for mango juice drink",
+      "blurb": "For juice, milk and drinks. 120, 200 and 250 ml are standard sizes; spout, cap and print are all yours.",
+      "specs": [
+        { "label": "Fill size", "value": "120 / 200 / 250 ml" },
+        { "label": "Closure", "value": "spout + screw cap" },
+        { "label": "Print", "value": "custom, up to 8 colours" },
+        { "label": "MOQ", "value": "flexible — by material" }
+      ],
+      "cta": "quote.html?s=spout-pouch"
+    },
+    {
+      "id": "flat-bottom",
+      "cat": "pouch",
+      "tag": "Pouches & bags",
+      "name": "Flat-bottom & side-gusset",
+      "image": "assets/prod-flat-bottom.webp",
+      "alt": "Flat-bottom bags for coffee and nuts",
+      "blurb": "Coffee, nuts, dry goods. Kraft-look outside with a real barrier inside — not paper pretending to be a barrier.",
+      "specs": [
+        { "label": "Fill size", "value": "250 g – 1 kg" },
+        { "label": "Look", "value": "kraft · matte · gloss" },
+        { "label": "Valve", "value": "one-way, optional" },
+        { "label": "MOQ", "value": "flexible — by material" }
+      ],
+      "cta": "quote.html?s=flat-bottom-bag"
+    },
+    {
+      "id": "sachet",
+      "cat": "film",
+      "tag": "Film & rolls",
+      "name": "Sachet & stick film",
+      "image": "assets/prod-stick-pack.webp",
+      "alt": "Printed sachet film for milk and single-dose drinks",
+      "blurb": "Small-format film for milk, sugar, coffee, sauce and single-dose powder. Slit to your sachet machine width.",
+      "specs": [
+        { "label": "Fill size", "value": "2 g – 30 g / 100–200 ml" },
+        { "label": "Format", "value": "sachet · stick · roll" },
+        { "label": "Core", "value": "76 mm standard" },
+        { "label": "Max width", "value": "500 mm" }
+      ],
+      "cta": "quote.html?s=sachet-film"
+    },
+    {
+      "id": "machines",
+      "cat": "machine",
+      "tag": "Machines",
+      "name": "Filling & sealing lines",
+      "image": "assets/prod-filling-line.webp",
+      "alt": "Vertical form-fill-seal packaging machine",
+      "blurb": "Vertical, weighing and pillow machines for granules, powder and snacks — built with partners we have commissioned for a decade, then trial-run with the film.",
+      "specs": [
+        { "label": "Type", "value": "VFFS · weighing · pillow" },
+        { "label": "Output", "value": "30–120 packs/min" },
+        { "label": "Options", "value": "coding · N₂ flush · checkweigher" }
+      ],
+      "cta": "quote.html?s=filling-line"
+    }
+  ]
+}

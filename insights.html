@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights — notes from the factory floor | Anjiale</title>
+<meta name="description" content="Short, practical notes on flexible packaging and filling lines: the numbers Chinese quotes leave out, sealing windows, film structures and what to check before you pay.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anjiale">
+<meta property="og:title" content="Insights — notes from the factory floor | Anjiale">
+<meta property="og:description" content="Specs, traps and the numbers that decide whether your film runs.">
+<meta property="og:image" content="assets/film-family-branded.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=23">
+</head>
+<body>
+
+<svg class="pattern" aria-hidden="true">
+  <defs>
+    <pattern id="motif" width="300" height="300" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#171410" stroke-width="1.2" stroke-opacity="0.05">
+        <g transform="translate(78,92)">
+          <path d="M0 -32 L36 -15 L36 18 L0 35 L-36 18 L-36 -15 Z"/>
+          <path d="M0 -32 L0 35 M-36 -15 L0 2 L36 -15"/>
+        </g>
+        <g transform="translate(226,96)">
+          <rect x="-32" y="-16" width="64" height="32" rx="3"/>
+          <path d="M-19 -16 L-19 16 M-7 -16 L-7 16 M7 -16 L7 16 M19 -16 L19 16"/>
+        </g>
+        <g transform="translate(80,240)">
+          <path d="M-24 -16 L8 -16 L22 16 L-10 16 Z"/>
+          <circle cx="-7" cy="0" r="4"/>
+        </g>
+        <g transform="translate(228,238)">
+          <circle cx="0" cy="0" r="23"/>
+          <path d="M11 11 L23 23"/>
+        </g>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#motif)"/>
+</svg>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand">Anjiale</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="navlinks">
+      <a href="products.html">Products</a>
+      <a href="index.html#fee">Pricing</a>
+      <a href="insights.html">Insights</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="quote.html" class="pill">Get a quote</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Insights · Notes from the floor</p>
+    <h1>What a quote sheet <span class="soft">doesn't tell you.</span></h1>
+    <p class="sub">
+      Short pieces on film, sealing and machines — written for buyers who have to
+      defend a decision to their own boss. No newsletter, no pop-up. Read and leave.
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="posts" id="posts"></div>
+
+  <div class="pnote">
+    <div>
+      <h3>Have a question we haven't written about?</h3>
+      <p>Ask it in the quote form. If it is a good one, it becomes the next note —
+         and you get the answer before anyone else reads it.</p>
+    </div>
+    <a class="pill" href="quote.html">Ask a question <span>→</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Anjiale · Chaoan, Guangdong, China · Since 2013</span>
+    <span><a href="mailto:19107676076@163.com">19107676076@163.com</a> · reply within one working day</span>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const burger = document.getElementById('burger');
+  const navlinks = document.getElementById('navlinks');
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
+  });
+  window.addEventListener('resize', () => { if (window.innerWidth > 940) setMenu(false); });
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('menu-open')) return;
+    if (e.target.closest('#navlinks') || e.target.closest('#burger')) return;
+    setMenu(false);
+  });
+</script>
+<script>
+  (function () {
+    const box = document.getElementById('posts');
+    if (!box) return;
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    fetch('content/insights.json', { cache: 'no-cache' })
+      .then(r => r.json())
+      .then(data => {
+        box.innerHTML = (data.items || []).map(p => [
+          '<a class="post" href="insight.html?slug=' + encodeURIComponent(p.slug) + '">',
+          '  <p class="meta">' + esc(p.meta) + '</p>',
+          '  <h3>' + esc(p.title) + '</h3>',
+          '  <p>' + esc(p.excerpt) + '</p>',
+          '  <span class="read">Read the note</span>',
+          '</a>'
+        ].join('\n')).join('\n');
+      })
+      .catch(() => {
+        box.innerHTML = '<p>Notes could not load right now. Refresh once, or email 19107676076@163.com.</p>';
+      });
+  })();
+</script>
+</body>
+</html>

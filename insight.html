@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes | Anjiale</title>
+<meta name="description" content="Notes on film, sealing and machines — written for buyers who have to defend a decision.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Anjiale">
+<meta property="og:title" content="Notes | Anjiale">
+<meta property="og:description" content="Notes on film, sealing and machines.">
+<meta property="og:image" content="assets/film-family-branded.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=23">
+<style>
+  .art .loading{font-family:var(--display);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<svg class="pattern" aria-hidden="true">
+  <defs>
+    <pattern id="motif" width="300" height="300" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#171410" stroke-width="1.2" stroke-opacity="0.05">
+        <g transform="translate(78,92)">
+          <path d="M0 -32 L36 -15 L36 18 L0 35 L-36 18 L-36 -15 Z"/>
+          <path d="M0 -32 L0 35 M-36 -15 L0 2 L36 -15"/>
+        </g>
+        <g transform="translate(226,96)">
+          <rect x="-32" y="-16" width="64" height="32" rx="3"/>
+          <path d="M-19 -16 L-19 16 M-7 -16 L-7 16 M7 -16 L7 16 M19 -16 L19 16"/>
+        </g>
+        <g transform="translate(80,240)">
+          <path d="M-24 -16 L8 -16 L22 16 L-10 16 Z"/>
+          <circle cx="-7" cy="0" r="4"/>
+        </g>
+        <g transform="translate(228,238)">
+          <circle cx="0" cy="0" r="23"/>
+          <path d="M11 11 L23 23"/>
+        </g>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#motif)"/>
+</svg>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand">Anjiale</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="navlinks">
+      <a href="products.html">Products</a>
+      <a href="index.html#fee">Pricing</a>
+      <a href="insights.html">Insights</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="quote.html" class="pill">Get a quote</a>
+    </div>
+  </div>
+</nav>
+
+<article class="art wrap">
+  <p class="meta" id="postMeta">Note</p>
+  <h1 id="postTitle">Loading the note…</h1>
+  <div id="postBody"><p class="loading">Loading…</p></div>
+
+  <div class="cta">
+    <h3 style="font-family:var(--display);font-size:23px;letter-spacing:-.012em">Need this checked on your own film?</h3>
+    <p>Send the structure you are running and the machine it runs on. We come back with the seal range, the sealant thickness and what to check first if a bag fails.</p>
+    <p style="margin-top:18px"><a class="pill" href="quote.html">Ask about your film <span>→</span></a></p>
+  </div>
+
+  <a class="back" href="insights.html">← All notes</a>
+</article>
+
+<footer>
+  <div class="wrap foot">
+    <span>Anjiale · Chaoan, Guangdong, China · Since 2013</span>
+    <span><a href="mailto:19107676076@163.com">19107676076@163.com</a> · reply within one working day</span>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const burger = document.getElementById('burger');
+  const navlinks = document.getElementById('navlinks');
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
+  });
+  window.addEventListener('resize', () => { if (window.innerWidth > 940) setMenu(false); });
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('menu-open')) return;
+    if (e.target.closest('#navlinks') || e.target.closest('#burger')) return;
+    setMenu(false);
+  });
+
+  /* ---- render one note from content/insights.json ---- */
+  const fallbackMd = (md) => {
+    const inline = (s) => s
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+    return md.split(/\n{2,}/).map(block => {
+      const b = block.trim();
+      if (!b) return '';
+      if (b.startsWith('## ')) return '<h2>' + inline(b.slice(3)) + '</h2>';
+      if (b.startsWith('> ')) return '<blockquote>' + inline(b.slice(2)) + '</blockquote>';
+      if (/^[-*] /.test(b)) {
+        const items = b.split('\n').map(l => l.replace(/^[-*] /, '').trim());
+        return '<ul>' + items.map(i => '<li>' + inline(i) + '</li>').join('') + '</ul>';
+      }
+      if (/^\d+\. /.test(b)) {
+        const items = b.split('\n').map(l => l.replace(/^\d+\. /, '').trim());
+        return '<ol>' + items.map(i => '<li>' + inline(i) + '</li>').join('') + '</ol>';
+      }
+      return '<p>' + inline(b.replace(/\n/g, ' ')) + '</p>';
+    }).join('\n');
+  };
+
+  (function () {
+    const slug = new URLSearchParams(location.search).get('slug');
+    const titleEl = document.getElementById('postTitle');
+    const metaEl = document.getElementById('postMeta');
+    const bodyEl = document.getElementById('postBody');
+
+    fetch('content/insights.json', { cache: 'no-cache' })
+      .then(r => r.json())
+      .then(async data => {
+        const items = data.items || [];
+        const post = items.find(p => p.slug === slug) || items[0];
+        if (!post) throw new Error('no posts');
+
+        document.title = post.title + ' | Anjiale';
+        const desc = document.querySelector('meta[name="description"]');
+        if (desc) desc.setAttribute('content', post.excerpt || '');
+        const ogt = document.querySelector('meta[property="og:title"]');
+        if (ogt) ogt.setAttribute('content', post.title);
+        const ogd = document.querySelector('meta[property="og:description"]');
+        if (ogd) ogd.setAttribute('content', post.excerpt || '');
+
+        metaEl.textContent = post.meta || '';
+        titleEl.textContent = post.title || '';
+
+        let html;
+        if (window.marked && typeof window.marked.parse === 'function') {
+          html = window.marked.parse(post.body || '');
+        } else {
+          html = fallbackMd(post.body || '');
+        }
+        bodyEl.innerHTML = html;      })
+      .catch(() => {
+        titleEl.textContent = 'Note not found';
+        bodyEl.innerHTML = '<p>That note is not here. <a href="insights.html">See all notes</a>.</p>';
+      });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Anjiale">
+  <rect width="64" height="64" rx="14" fill="#F1E5D3"/>
+  <g fill="none" stroke="#171410" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M32 15 L47 23 L47 39 L32 47 L17 39 L17 23 Z"/>
+    <path d="M32 15 L32 31 M17 23 L32 31 L47 23"/>
+  </g>
+  <circle cx="32" cy="39" r="2.6" fill="#A85A34"/>
+</svg>

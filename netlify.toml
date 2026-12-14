@@ -1,0 +1,39 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Old article URLs, kept alive for anyone holding a link.
+[[redirects]]
+  from = "/insight-sealing-window.html"
+  to = "/insight.html?slug=sealing-window"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/insight-five-numbers.html"
+  to = "/insight.html?slug=five-numbers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ajl-homepage-draft.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/reference-sites.html"
+  to = "/"
+  status = 301
+
+[[headers]]
+  for = "/assets/uploads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
