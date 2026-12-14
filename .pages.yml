@@ -13,10 +13,10 @@ content:
       - name: items
         label: 六个产品
         type: object
-        list: true
-        collapsible:
-          collapsed: true
-          summary: "▸ {fields.name}"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "▸ {fields.name}"
         fields:
           - name: name
             label: 产品名（卡片大标题）
@@ -48,11 +48,11 @@ content:
           - name: specs
             label: 规格行（卡片下面那几行）
             type: object
-            list: true
             required: true
-            collapsible:
-              collapsed: true
-              summary: "▸ {fields.label}：{fields.value}"
+            list:
+              collapsible:
+                collapsed: true
+                summary: "▸ {fields.label}：{fields.value}"
             fields:
               - name: label
                 label: 左侧项目
@@ -87,10 +87,10 @@ content:
       - name: items
         label: 文章列表
         type: object
-        list: true
-        collapsible:
-          collapsed: true
-          summary: "▸ {fields.title}"
+        list:
+          collapsible:
+            collapsed: true
+            summary: "▸ {fields.title}"
         fields:
           - name: title
             label: 标题
