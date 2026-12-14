@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: OWNER/REPO
+  repo: Xzle666/anjiale-site
   branch: main
   base_url: https://anjiale.netlify.app/.netlify/functions
   auth_endpoint: auth
