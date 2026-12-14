@@ -9,60 +9,67 @@ content:
     type: file
     path: content/products.json
     format: json
-    list: true
     fields:
-      - name: id
-        label: Internal ID
-        type: string
-        description: "lowercase, no spaces — becomes the #anchor, e.g. `cup-lid`"
-        pattern: "^[a-z0-9-]+$"
-        required: true
-      - name: cat
-        label: Category
-        type: select
-        required: true
-        options:
-          values:
-            - { value: film, label: "Film & rolls" }
-            - { value: pouch, label: "Pouches & bags" }
-            - { value: machine, label: Machines }
-      - name: tag
-        label: Kicker
-        type: string
-        description: Small line above the product name, e.g. `Film & rolls`
-        required: true
-      - name: name
-        label: Product name
-        type: string
-        required: true
-      - name: image
-        label: Photo
-        type: image
-        description: Transparent PNG or WebP looks best.
-        required: true
-      - name: alt
-        label: Photo description
-        type: string
-      - name: blurb
-        label: Short description
-        type: text
-        required: true
-      - name: specs
-        label: Spec rows
+      - name: items
+        label: Products
         type: object
         list: true
-        required: true
+        collapsible:
+          collapsed: false
+          summary: "{name}"
         fields:
-          - name: label
+          - name: id
+            label: Internal ID
+            type: string
+            description: "lowercase, no spaces — becomes the #anchor, e.g. `cup-lid`"
+            pattern: "^[a-z0-9-]+$"
+            required: true
+          - name: cat
+            label: Category
+            type: select
+            required: true
+            options:
+              values:
+                - { value: film, label: "Film & rolls" }
+                - { value: pouch, label: "Pouches & bags" }
+                - { value: machine, label: Machines }
+          - name: tag
+            label: Kicker
+            type: string
+            description: Small line above the product name, e.g. `Film & rolls`
+            required: true
+          - name: name
+            label: Product name
             type: string
             required: true
-          - name: value
-            type: string
+          - name: image
+            label: Photo
+            type: image
+            description: Transparent PNG or WebP looks best.
             required: true
-      - name: cta
-        label: Quote link
-        type: string
-        default: quote.html
+          - name: alt
+            label: Photo description
+            type: string
+          - name: blurb
+            label: Short description
+            type: text
+            required: true
+          - name: specs
+            label: Spec rows
+            type: object
+            list: true
+            required: true
+            fields:
+              - name: label
+                type: string
+                required: true
+              - name: value
+                type: string
+                required: true
+          - name: cta
+            label: Quote link
+            type: string
+            default: quote.html
 
   - name: notes
     label: Notes
@@ -70,29 +77,36 @@ content:
     type: file
     path: content/insights.json
     format: json
-    list: true
     fields:
-      - name: slug
-        label: URL slug
-        type: string
-        description: "lowercase-with-dashes; the note lives at `/insight.html?slug=this`"
-        pattern: "^[a-z0-9-]+$"
-        required: true
-      - name: meta
-        label: Kicker
-        type: string
-        description: e.g. `Film & machines · 6 min read`
-        required: true
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: excerpt
-        label: Summary
-        type: text
-        description: Shown on the Insights page. 2–3 sentences.
-        required: true
-      - name: body
-        label: Body
-        type: rich-text
-        required: true
+      - name: items
+        label: Notes
+        type: object
+        list: true
+        collapsible:
+          collapsed: false
+          summary: "{title}"
+        fields:
+          - name: slug
+            label: URL slug
+            type: string
+            description: "lowercase-with-dashes; the note lives at `insight.html?slug=this`"
+            pattern: "^[a-z0-9-]+$"
+            required: true
+          - name: meta
+            label: Kicker
+            type: string
+            description: e.g. `Film & machines · 6 min read`
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: excerpt
+            label: Summary
+            type: text
+            description: Shown on the Insights page. 2–3 sentences.
+            required: true
+          - name: body
+            label: Body
+            type: rich-text
+            required: true
