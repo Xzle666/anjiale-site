@@ -440,7 +440,7 @@
   .post .read{margin-top:20px;font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid rgba(23,20,16,.35);align-self:flex-start}
 
   /* ---------- article ---------- */
-  .art{max-width:740px;margin:0 auto;padding:14px 0 90px}
+  .art{max-width:740px;margin:0 auto;padding-top:14px;padding-bottom:90px}
   .art .meta{font-family:var(--display);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:34px}
   .art h1{font-size:clamp(31px,3.5vw,46px);line-height:1.08;margin-top:14px;letter-spacing:-.02em}
   .art h2{font-size:clamp(23px,2.3vw,30px);margin-top:46px;line-height:1.14}
@@ -460,4 +460,31 @@
   @media (max-width:560px){
     .prods{grid-template-columns:1fr}
     .pnote{padding:26px 22px}
+  }
+
+  /* ---------- phone refinement ---------- */
+  @media (max-width:940px){
+    /* solid bar once scrolled: page text must not show through the logo */
+    nav.scrolled{background:#F1E5D3}
+    /* drawer: flat fill instead of a live backdrop blur (cheaper on phones) */
+    .links{background:#F1E5D3;-webkit-backdrop-filter:none;backdrop-filter:none}
+  }
+  @media (max-width:700px){
+    /* the three facts read as three rows, not three squeezed columns */
+    .facts{grid-template-columns:1fr}
+    .fact{padding:20px 0 22px}
+    .fact .k{font-size:10.5px}
+    .fact .v{font-size:24px;white-space:nowrap;margin-top:8px}
+    .fact p{font-size:14px;line-height:1.55;margin-top:6px}
+
+    /* a shorter bar gives the phone screen 14px back */
+    .nav-in{height:70px}
+    .links{top:70px;padding:6px 18px 22px}
+    .pcard{scroll-margin-top:86px}
+
+    /* footer: roomier rows and finger-sized targets */
+    .foot{row-gap:30px}
+    .foot-col{gap:9px}
+    .foot-lab{font-size:11px;margin-bottom:2px}
+    footer .foot a{display:inline-block;padding:9px 0 8px;line-height:1.3}
   }
