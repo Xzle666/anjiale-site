@@ -9,7 +9,9 @@
 <meta property="og:site_name" content="Anjiale">
 <meta property="og:title" content="Notes | Anjiale">
 <meta property="og:description" content="Notes on film, sealing and machines.">
-<meta property="og:image" content="assets/film-family-branded.jpg?v=4">
+<link rel="canonical" href="https://anjiale.ltd/insights.html">
+<meta property="og:url" content="https://anjiale.ltd/insights.html">
+<meta property="og:image" content="https://anjiale.ltd/assets/film-family-branded.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css?v=24">
@@ -119,6 +121,13 @@
         if (!post) throw new Error('no posts');
 
         document.title = post.title + ' | Anjiale';
+        const url = 'https://anjiale.ltd/insight.html?slug=' + encodeURIComponent(post.slug);
+        const can = document.querySelector('link[rel="canonical"]');
+        if (can) can.href = url;
+        const og = document.querySelector('meta[property="og:url"]');
+        if (og) og.content = url;
+        const ogt = document.querySelector('meta[property="og:title"]');
+        if (ogt) ogt.content = post.title;
         const desc = document.querySelector('meta[name="description"]');
         if (desc) desc.setAttribute('content', post.excerpt || '');
         const ogt = document.querySelector('meta[property="og:title"]');

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# staging note: /cases.html carries a noindex meta until the case figures are real
+Sitemap: https://anjiale.ltd/sitemap.xml
