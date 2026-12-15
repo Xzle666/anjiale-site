@@ -125,9 +125,7 @@
         const can = document.querySelector('link[rel="canonical"]');
         if (can) can.href = url;
         const og = document.querySelector('meta[property="og:url"]');
-        if (og) og.content = url;
-        const ogt = document.querySelector('meta[property="og:title"]');
-        if (ogt) ogt.content = post.title;
+        if (og) og.setAttribute('content', url);
         const desc = document.querySelector('meta[name="description"]');
         if (desc) desc.setAttribute('content', post.excerpt || '');
         const ogt = document.querySelector('meta[property="og:title"]');
@@ -144,7 +142,8 @@
         } else {
           html = fallbackMd(post.body || '');
         }
-        bodyEl.innerHTML = html;      })
+        bodyEl.innerHTML = html;
+      })
       .catch(() => {
         titleEl.textContent = 'Note not found';
         bodyEl.innerHTML = '<p>That note is not here. <a href="insights.html">See all notes</a>.</p>';
