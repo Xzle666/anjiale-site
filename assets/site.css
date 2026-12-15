@@ -488,3 +488,6 @@
     .foot-lab{font-size:11px;margin-bottom:2px}
     footer .foot a{display:inline-block;padding:9px 0 8px;line-height:1.3}
   }
+  /* eyebrow segments: keep each part on one line, dots travel with the next part */
+  .eyebrow span{white-space:nowrap}
+  .eyebrow span+span::before{content:" · "}
