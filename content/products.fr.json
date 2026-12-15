@@ -1,0 +1,172 @@
+{
+  "items": [
+    {
+      "id": "film-roll",
+      "cat": "film",
+      "tag": "Films & bobines",
+      "name": "Film imprimé en bobine",
+      "image": "../assets/prod-roll-film.webp",
+      "alt": "Film snack imprimé sur bobine en déroulement",
+      "blurb": "Film en bobine imprimé en héliogravure pour lignes snack, liquide et poudre. Fabriqué selon votre BAT, refendu pour votre machine, avec un scellant adapté à vos mâchoires.",
+      "specs": [
+        {
+          "label": "Usage",
+          "value": "snack · liquide · poudre"
+        },
+        {
+          "label": "Structure",
+          "value": "PET/PE · PET/AL/PE"
+        },
+        {
+          "label": "Impression",
+          "value": "jusqu’à 8 couleurs"
+        },
+        {
+          "label": "Laize maxi",
+          "value": "500 mm"
+        },
+        {
+          "label": "MOQ",
+          "value": "souple — selon la matière"
+        }
+      ],
+      "cta": "quote.html?s=printed-roll-film"
+    },
+    {
+      "id": "cup-lid",
+      "cat": "film",
+      "tag": "Films & bobines",
+      "name": "Opercules pour gobelets",
+      "image": "../assets/prod-cup-lid.webp",
+      "alt": "Bobine d’opercule imprimé pour gobelets de gelée",
+      "blurb": "Film en bobine thermoscellable pour gobelets et barquettes — imprimé et prédécoupé selon votre forme. C’est le format que nous produisons depuis le plus longtemps.",
+      "specs": [
+        {
+          "label": "Gobelets",
+          "value": "PET · PE · PS · PP"
+        },
+        {
+          "label": "Format",
+          "value": "bobine ou prédécoupé"
+        },
+        {
+          "label": "Usage",
+          "value": "gelée · dessert · sauce"
+        },
+        {
+          "label": "Laize maxi",
+          "value": "500 mm"
+        }
+      ],
+      "cta": "quote.html?s=cup-lid-film"
+    },
+    {
+      "id": "spout-pouch",
+      "cat": "pouch",
+      "tag": "Sachets & pochettes",
+      "name": "Doypack à pipette",
+      "image": "../assets/prod-spout-pouch.webp",
+      "alt": "Doypack à pipette pour boisson au jus de mangue",
+      "blurb": "Pour jus, lait et boissons. 120, 200 et 250 ml sont les tailles standard ; pipette, bouchon et impression sont à vous.",
+      "specs": [
+        {
+          "label": "Contenance",
+          "value": "120 / 200 / 250 ml"
+        },
+        {
+          "label": "Fermeture",
+          "value": "pipette + bouchon à vis"
+        },
+        {
+          "label": "Impression",
+          "value": "sur mesure · 8 couleurs"
+        },
+        {
+          "label": "MOQ",
+          "value": "souple — selon la matière"
+        }
+      ],
+      "cta": "quote.html?s=spout-pouch"
+    },
+    {
+      "id": "flat-bottom",
+      "cat": "pouch",
+      "tag": "Sachets & pochettes",
+      "name": "Fond plat &amp; soufflet latéral",
+      "image": "../assets/prod-flat-bottom.webp",
+      "alt": "Sachets fond plat pour café et fruits secs",
+      "blurb": "Café, fruits secs, produits secs. Aspect kraft à l’extérieur, vraie barrière à l’intérieur — pas du papier qui joue la barrière.",
+      "specs": [
+        {
+          "label": "Contenance",
+          "value": "250 g – 1 kg"
+        },
+        {
+          "label": "Aspect",
+          "value": "kraft · mat · brillant"
+        },
+        {
+          "label": "Valve",
+          "value": "unidirectionnelle"
+        },
+        {
+          "label": "MOQ",
+          "value": "souple — selon la matière"
+        }
+      ],
+      "cta": "quote.html?s=flat-bottom-bag"
+    },
+    {
+      "id": "sachet",
+      "cat": "film",
+      "tag": "Films & bobines",
+      "name": "Films pour sachets &amp; sticks",
+      "image": "../assets/prod-stick-pack.webp",
+      "alt": "Film imprimé pour sachets de lait et boissons monodoses",
+      "blurb": "Film petit format pour lait, sucre, café, sauce et poudre monodose. Refendu à la laize de votre machine à sachets.",
+      "specs": [
+        {
+          "label": "Contenance",
+          "value": "2 g – 30 g / 100–200 ml"
+        },
+        {
+          "label": "Format",
+          "value": "sachet · stick · bobine"
+        },
+        {
+          "label": "Mandrin",
+          "value": "76 mm standard"
+        },
+        {
+          "label": "Laize maxi",
+          "value": "500 mm"
+        }
+      ],
+      "cta": "quote.html?s=sachet-film"
+    },
+    {
+      "id": "machines",
+      "cat": "machine",
+      "tag": "Machines",
+      "name": "Lignes de remplissage & scellage",
+      "image": "../assets/prod-filling-line.webp",
+      "alt": "Machine verticale de conditionnement form-fill-seal",
+      "blurb": "Machines verticales, pondérales et pillow pour granulés, poudre et snacks — construites avec des partenaires que nous équipons depuis dix ans, puis testées avec le film.",
+      "specs": [
+        {
+          "label": "Type",
+          "value": "VFFS · pondérale · pillow"
+        },
+        {
+          "label": "Cadence",
+          "value": "30–120 sachets/min"
+        },
+        {
+          "label": "Options",
+          "value": "marquage · injection N₂ · contrôle de poids"
+        }
+      ],
+      "cta": "quote.html?s=filling-line"
+    }
+  ]
+}

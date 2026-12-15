@@ -1,0 +1,172 @@
+{
+  "items": [
+    {
+      "id": "film-roll",
+      "cat": "film",
+      "tag": "膜类 & 卷膜",
+      "name": "印刷卷膜",
+      "image": "../assets/prod-roll-film.webp",
+      "alt": "印刷好的休闲食品膜卷，正在放卷",
+      "blurb": "给休闲食品、液体、粉剂生产线做的凹印卷膜。按你的稿件印，按你的机器分切，封口对着机器的封刀匹配。",
+      "specs": [
+        {
+          "label": "用途",
+          "value": "休闲食品 · 液体 · 粉剂"
+        },
+        {
+          "label": "结构",
+          "value": "PET/PE · PET/AL/PE"
+        },
+        {
+          "label": "印刷",
+          "value": "最多 8 色"
+        },
+        {
+          "label": "最大幅宽",
+          "value": "500 mm"
+        },
+        {
+          "label": "起订量",
+          "value": "灵活 — 按材料"
+        }
+      ],
+      "cta": "quote.html?s=printed-roll-film"
+    },
+    {
+      "id": "cup-lid",
+      "cat": "film",
+      "tag": "膜类 & 卷膜",
+      "name": "杯盖膜",
+      "image": "../assets/prod-cup-lid.webp",
+      "alt": "卷装印刷杯盖膜，用于果冻杯",
+      "blurb": "用于果冻、甜点和酱料杯的卷装热封膜——按你的刀模印好、切好。这是我们做得最久的一款。",
+      "specs": [
+        {
+          "label": "杯子",
+          "value": "PET · PE · PS · PP"
+        },
+        {
+          "label": "形态",
+          "value": "卷装或预切盖"
+        },
+        {
+          "label": "用途",
+          "value": "果冻 · 甜点 · 酱料"
+        },
+        {
+          "label": "最大幅宽",
+          "value": "500 mm"
+        }
+      ],
+      "cta": "quote.html?s=cup-lid-film"
+    },
+    {
+      "id": "spout-pouch",
+      "cat": "pouch",
+      "tag": "袋型",
+      "name": "吸嘴站立袋",
+      "image": "../assets/prod-spout-pouch.webp",
+      "alt": "芒果果汁吸嘴站立袋",
+      "blurb": "果汁、牛奶、饮料。120、200、250 ml 是常规规格；吸嘴、盖子、印刷都是你的。",
+      "specs": [
+        {
+          "label": "容量",
+          "value": "120 / 200 / 250 ml"
+        },
+        {
+          "label": "封口",
+          "value": "吸嘴 + 螺纹盖"
+        },
+        {
+          "label": "印刷",
+          "value": "按需 · 8 色"
+        },
+        {
+          "label": "起订量",
+          "value": "灵活 — 按材料"
+        }
+      ],
+      "cta": "quote.html?s=spout-pouch"
+    },
+    {
+      "id": "flat-bottom",
+      "cat": "pouch",
+      "tag": "袋型",
+      "name": "平底袋 & 侧风琴袋",
+      "image": "../assets/prod-flat-bottom.webp",
+      "alt": "咖啡与坚果用的平底袋",
+      "blurb": "咖啡、坚果、干货。外观是牛皮纸，内层是真正的阻隔层——不是拿纸装作阻隔。",
+      "specs": [
+        {
+          "label": "容量",
+          "value": "250 g – 1 kg"
+        },
+        {
+          "label": "外观",
+          "value": "牛皮 · 哑光 · 亮光"
+        },
+        {
+          "label": "排气阀",
+          "value": "单向，可选"
+        },
+        {
+          "label": "起订量",
+          "value": "灵活 — 按材料"
+        }
+      ],
+      "cta": "quote.html?s=flat-bottom-bag"
+    },
+    {
+      "id": "sachet",
+      "cat": "film",
+      "tag": "膜类 & 卷膜",
+      "name": "小包 & 条包膜",
+      "image": "../assets/prod-stick-pack.webp",
+      "alt": "用于单次用量牛奶与饮品小包的印刷膜",
+      "blurb": "单次用量的小规格膜：糖、咖啡、酱、粉剂。按你小包机的宽度分切。",
+      "specs": [
+        {
+          "label": "容量",
+          "value": "2 g – 30 g / 100–200 ml"
+        },
+        {
+          "label": "形态",
+          "value": "小包 · 条包 · 卷"
+        },
+        {
+          "label": "纸芯",
+          "value": "76 mm 常规"
+        },
+        {
+          "label": "最大幅宽",
+          "value": "500 mm"
+        }
+      ],
+      "cta": "quote.html?s=sachet-film"
+    },
+    {
+      "id": "machines",
+      "cat": "machine",
+      "tag": "机械",
+      "name": "灌装与封口线",
+      "image": "../assets/prod-filling-line.webp",
+      "alt": "立式制袋灌装封口机",
+      "blurb": "立式、称重、枕式，用于颗粒、粉剂和休闲食品——与用了十年的伙伴一起造，再用膜试跑。",
+      "specs": [
+        {
+          "label": "类型",
+          "value": "VFFS · 称重式 · 枕式"
+        },
+        {
+          "label": "产能",
+          "value": "30–120 包/分钟"
+        },
+        {
+          "label": "选配",
+          "value": "打码 · 充氮 · 称重"
+        }
+      ],
+      "cta": "quote.html?s=filling-line"
+    }
+  ]
+}

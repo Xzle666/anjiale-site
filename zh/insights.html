@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>笔记 — 来自车间的手记 | 安嘉乐</title>
+<meta name="description" content="关于软包装和灌装线的短而实际的笔记：中国式报价里不写的那几个数、热封窗口、膜结构，还有付钱之前该验什么。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anjiale">
+<meta property="og:title" content="笔记 — 来自车间的手记 | 安嘉乐">
+<meta property="og:description" content="规格、坑，和决定你的膜跑不跑得起来的那几个数。">
+<link rel="canonical" href="https://anjiale.ltd/zh/insights.html">
+<meta property="og:url" content="https://anjiale.ltd/zh/insights.html">
+<meta property="og:image" content="https://anjiale.ltd/assets/film-family-branded.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=37">
+<meta name="robots" content="noindex,follow">
+</head>
+<body>
+
+
+
+
+
+
+
+
+
+
+
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand">Anjiale</a>
+    <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navlinks">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="navlinks">
+      <a href="products.html" class="nav-hot" data-label="产品">产品</a>
+      <a href="about.html">关于我们</a>
+      <a href="insights.html">笔记</a>
+      <!--LANGMENU-->
+      <div class="langmenu" id="langmenu">
+        <button class="langbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="langlist"><span>语言</span><i class="caret" aria-hidden="true"></i></button>
+        <ul class="langlist" id="langlist"><li><a href="/insights.html" hreflang="en" lang="en"><span>English</span><em>EN</em></a></li><li><a href="/fr/insights.html" hreflang="fr" lang="fr"><span>Français</span><em>FR</em></a></li><li><a href="/es/insights.html" hreflang="es" lang="es"><span>Español</span><em>ES</em></a></li><li><a href="/ar/insights.html" hreflang="ar" lang="ar"><span>العربية</span><em>AR</em></a></li><li><a href="/zh/insights.html" hreflang="zh" lang="zh-Hans" class="cur" aria-current="page"><span>中文</span><em>ZH</em></a></li></ul>
+      </div>
+      <script>
+      (function(){
+        var m = document.getElementById('langmenu'); if (!m) return;
+        var b = m.querySelector('.langbtn');
+        function set(open){ m.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); }
+        b.addEventListener('click', function(e){ e.stopPropagation(); set(!m.classList.contains('open')); });
+        document.addEventListener('click', function(e){ if (!m.contains(e.target)) set(false); });
+        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+      })();
+      </script>
+      <!--/LANGMENU-->
+      <a href="quote.html" class="pill">索取报价</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">笔记 · 来自车间</p>
+    <h1>报价单上<br> <span class="soft">不会写的东西。</span></h1>
+    <p class="sub">
+      关于膜、封口和机器的短篇——写给那些要跟自己老板解释一个决定的买家。没有订阅入口，没有弹窗。看完就走。
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="posts" id="posts"></div>
+
+  <div class="pnote">
+    <div>
+      <h3>有我们还没写的问题？</h3>
+      <p>在报价表里问。问得好，它会成为下一篇——而且你比谁都先看到答案。</p>
+    </div>
+    <a class="pill" href="quote.html">提个问题 <span>→</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="foot-brand">Anjiale · 包装袋工厂 · 包装机械 · 中国广东潮州 · 始于 2013</span>
+    <div class="foot-col">
+      <span class="foot-lab">邮箱</span>
+      <a href="mailto:19107676076@163.com">19107676076@163.com</a>
+    </div>
+    <div class="foot-col">
+      <span class="foot-lab">WhatsApp</span>
+      <a href="https://wa.me/8619107676076" target="_blank" rel="noopener">+86 191 0767 6076 · Ezra Xie</a>
+      <a href="https://wa.me/8613923516966" target="_blank" rel="noopener">+86 139 2351 6966 · Mimi Wu</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const burger = document.getElementById('burger');
+  const navlinks = document.getElementById('navlinks');
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
+  });
+  window.addEventListener('resize', () => { if (window.innerWidth > 940) setMenu(false); });
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('menu-open')) return;
+    if (e.target.closest('#navlinks') || e.target.closest('#burger')) return;
+    setMenu(false);
+  });
+</script>
+<script>
+  (function () {
+    const box = document.getElementById('posts');
+    if (!box) return;
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    fetch('../content/insights.zh.json', { cache: 'no-cache' })
+      .then(r => r.json())
+      .then(data => {
+        box.innerHTML = (data.items || []).map(p => [
+          '<a class="post" href="insight.html?slug=' + encodeURIComponent(p.slug) + '">',
+          '  <p class="meta">' + esc(p.meta) + '</p>',
+          '  <h3>' + esc(p.title) + '</h3>',
+          '  <p>' + esc(p.excerpt) + '</p>',
+          '  <span class="read">读这篇</span>',
+          '</a>'
+        ].join('\n')).join('\n');
+      })
+      .catch(() => {
+        box.innerHTML = '<p>笔记暂时加载不出来。刷新一次，或写信到 19107676076@163.com。</p>';
+      });
+  })();
+</script>
+</body>
+</html>

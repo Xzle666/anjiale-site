@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes — depuis l’atelier | Anjiale</title>
+<meta name="description" content="Notes courtes et pratiques sur l’emballage souple et les lignes de remplissage : les chiffres que les devis chinois oublient, les fenêtres de soudure, les structures de film et ce qu’il faut vérifier avant de payer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anjiale">
+<meta property="og:title" content="Notes — depuis l’atelier | Anjiale">
+<meta property="og:description" content="Caractéristiques, pièges et chiffres qui décident si votre film tourne.">
+<link rel="canonical" href="https://anjiale.ltd/fr/insights.html">
+<meta property="og:url" content="https://anjiale.ltd/fr/insights.html">
+<meta property="og:image" content="https://anjiale.ltd/assets/film-family-branded.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=37">
+<link rel="alternate" hreflang="en" href="https://anjiale.ltd/insights.html">
+<link rel="alternate" hreflang="fr" href="https://anjiale.ltd/fr/insights.html">
+<link rel="alternate" hreflang="es" href="https://anjiale.ltd/es/insights.html">
+<link rel="alternate" hreflang="ar" href="https://anjiale.ltd/ar/insights.html">
+<link rel="alternate" hreflang="x-default" href="https://anjiale.ltd/insights.html">
+</head>
+<body>
+
+
+
+
+
+
+
+
+
+
+
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand">Anjiale</a>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navlinks">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="navlinks">
+      <a href="products.html" class="nav-hot" data-label="Produits">Produits</a>
+      <a href="about.html">À propos</a>
+      <a href="insights.html">Notes</a>
+      <!--LANGMENU-->
+      <div class="langmenu" id="langmenu">
+        <button class="langbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="langlist"><span>Langue</span><i class="caret" aria-hidden="true"></i></button>
+        <ul class="langlist" id="langlist"><li><a href="/insights.html" hreflang="en" lang="en"><span>English</span><em>EN</em></a></li><li><a href="/fr/insights.html" hreflang="fr" lang="fr" class="cur" aria-current="page"><span>Français</span><em>FR</em></a></li><li><a href="/es/insights.html" hreflang="es" lang="es"><span>Español</span><em>ES</em></a></li><li><a href="/ar/insights.html" hreflang="ar" lang="ar"><span>العربية</span><em>AR</em></a></li></ul>
+      </div>
+      <script>
+      (function(){
+        var m = document.getElementById('langmenu'); if (!m) return;
+        var b = m.querySelector('.langbtn');
+        function set(open){ m.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); }
+        b.addEventListener('click', function(e){ e.stopPropagation(); set(!m.classList.contains('open')); });
+        document.addEventListener('click', function(e){ if (!m.contains(e.target)) set(false); });
+        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+      })();
+      </script>
+      <!--/LANGMENU-->
+      <a href="quote.html" class="pill">Demander un devis</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Notes · Depuis l’atelier</p>
+    <h1>Ce qu’un devis <span class="soft">ne vous dit pas.</span></h1>
+    <p class="sub">
+      Des textes courts sur le film, la soudure et les machines — écrits pour des acheteurs qui doivent défendre une décision devant leur direction. Pas de newsletter, pas de pop-up. Lisez et partez.
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="posts" id="posts"></div>
+
+  <div class="pnote">
+    <div>
+      <h3>Une question que nous n’avons pas traitée ?</h3>
+      <p>Posez-la dans le formulaire de devis. Si elle est bonne, elle devient la note suivante — et vous avez la réponse avant tout le monde.</p>
+    </div>
+    <a class="pill" href="quote.html">Poser une question <span>→</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="foot-brand">Anjiale · Fabricant de sachets et d’emballages · Machines de conditionnement · Chaozhou, Guangdong, Chine · Depuis 2013</span>
+    <div class="foot-col">
+      <span class="foot-lab">E-mail</span>
+      <a href="mailto:19107676076@163.com">19107676076@163.com</a>
+    </div>
+    <div class="foot-col">
+      <span class="foot-lab">WhatsApp</span>
+      <a href="https://wa.me/8619107676076" target="_blank" rel="noopener">+86 191 0767 6076 · Ezra Xie</a>
+      <a href="https://wa.me/8613923516966" target="_blank" rel="noopener">+86 139 2351 6966 · Mimi Wu</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const burger = document.getElementById('burger');
+  const navlinks = document.getElementById('navlinks');
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
+  });
+  window.addEventListener('resize', () => { if (window.innerWidth > 940) setMenu(false); });
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('menu-open')) return;
+    if (e.target.closest('#navlinks') || e.target.closest('#burger')) return;
+    setMenu(false);
+  });
+</script>
+<script>
+  (function () {
+    const box = document.getElementById('posts');
+    if (!box) return;
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    fetch('../content/insights.fr.json', { cache: 'no-cache' })
+      .then(r => r.json())
+      .then(data => {
+        box.innerHTML = (data.items || []).map(p => [
+          '<a class="post" href="insight.html?slug=' + encodeURIComponent(p.slug) + '">',
+          '  <p class="meta">' + esc(p.meta) + '</p>',
+          '  <h3>' + esc(p.title) + '</h3>',
+          '  <p>' + esc(p.excerpt) + '</p>',
+          '  <span class="read">Lire la note</span>',
+          '</a>'
+        ].join('\n')).join('\n');
+      })
+      .catch(() => {
+        box.innerHTML = '<p>Les notes ne se chargent pas. Rechargez la page, ou écrivez à 19107676076@163.com.</p>';
+      });
+  })();
+</script>
+</body>
+</html>

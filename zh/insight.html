@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>笔记 | 安嘉乐</title>
+<meta name="description" content="关于膜、封口和机器的笔记——写给要为一个决定负责的买家。">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Anjiale">
+<meta property="og:title" content="笔记 | 安嘉乐">
+<meta property="og:description" content="关于膜、封口和机器的笔记。">
+<link rel="canonical" href="https://anjiale.ltd/insights.html">
+<meta property="og:url" content="https://anjiale.ltd/insights.html">
+<meta property="og:image" content="https://anjiale.ltd/assets/film-family-branded.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=37">
+<style>
+  .art .loading{font-family:var(--display);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+</style>
+<meta name="robots" content="noindex,follow">
+</head>
+<body>
+
+
+
+
+
+
+
+
+
+
+
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand">Anjiale</a>
+    <button class="burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navlinks">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="navlinks">
+      <a href="products.html" class="nav-hot" data-label="产品">产品</a>
+      <a href="about.html">关于我们</a>
+      <a href="insights.html">笔记</a>
+      <!--LANGMENU-->
+      <div class="langmenu" id="langmenu">
+        <button class="langbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="langlist"><span>语言</span><i class="caret" aria-hidden="true"></i></button>
+        <ul class="langlist" id="langlist"><li><a href="/insight.html" hreflang="en" lang="en"><span>English</span><em>EN</em></a></li><li><a href="/fr/insight.html" hreflang="fr" lang="fr"><span>Français</span><em>FR</em></a></li><li><a href="/es/insight.html" hreflang="es" lang="es"><span>Español</span><em>ES</em></a></li><li><a href="/ar/insight.html" hreflang="ar" lang="ar"><span>العربية</span><em>AR</em></a></li><li><a href="/zh/insight.html" hreflang="zh" lang="zh-Hans" class="cur" aria-current="page"><span>中文</span><em>ZH</em></a></li></ul>
+      </div>
+      <script>
+      (function(){
+        var m = document.getElementById('langmenu'); if (!m) return;
+        var b = m.querySelector('.langbtn');
+        function set(open){ m.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); }
+        b.addEventListener('click', function(e){ e.stopPropagation(); set(!m.classList.contains('open')); });
+        document.addEventListener('click', function(e){ if (!m.contains(e.target)) set(false); });
+        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+      })();
+      </script>
+      <!--/LANGMENU-->
+      <a href="quote.html" class="pill">索取报价</a>
+    </div>
+  </div>
+</nav>
+
+<article class="art wrap">
+  <p class="meta" id="postMeta">笔记</p>
+  <h1 id="postTitle">正在加载笔记…</h1>
+  <div id="postBody"><p class="loading">加载中…</p></div>
+
+  <div class="cta">
+    <h3 style="font-family:var(--display);font-size:23px;letter-spacing:-.012em">这块要在你自己的膜上验一遍？</h3>
+    <p>把你在跑的结构和机器发过来。我们回你热封区间、热封层厚度，以及袋子真漏了先查哪里。</p>
+    <p style="margin-top:18px"><a class="pill" href="quote.html">聊聊你的膜 <span>→</span></a></p>
+  </div>
+
+  <a class="back" href="insights.html">← 全部笔记</a>
+</article>
+
+<footer>
+  <div class="wrap foot">
+    <span class="foot-brand">Anjiale · 包装袋工厂 · 包装机械 · 中国广东潮州 · 始于 2013</span>
+    <div class="foot-col">
+      <span class="foot-lab">邮箱</span>
+      <a href="mailto:19107676076@163.com">19107676076@163.com</a>
+    </div>
+    <div class="foot-col">
+      <span class="foot-lab">WhatsApp</span>
+      <a href="https://wa.me/8619107676076" target="_blank" rel="noopener">+86 191 0767 6076 · Ezra Xie</a>
+      <a href="https://wa.me/8613923516966" target="_blank" rel="noopener">+86 139 2351 6966 · Mimi Wu</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const burger = document.getElementById('burger');
+  const navlinks = document.getElementById('navlinks');
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
+  });
+  window.addEventListener('resize', () => { if (window.innerWidth > 940) setMenu(false); });
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('menu-open')) return;
+    if (e.target.closest('#navlinks') || e.target.closest('#burger')) return;
+    setMenu(false);
+  });
+
+  /* ---- render one note from content/insights.json ---- */
+  const fallbackMd = (md) => {
+    const inline = (s) => s
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+    return md.split(/\n{2,}/).map(block => {
+      const b = block.trim();
+      if (!b) return '';
+      if (b.startsWith('## ')) return '<h2>' + inline(b.slice(3)) + '</h2>';
+      if (b.startsWith('> ')) return '<blockquote>' + inline(b.slice(2)) + '</blockquote>';
+      if (/^[-*] /.test(b)) {
+        const items = b.split('\n').map(l => l.replace(/^[-*] /, '').trim());
+        return '<ul>' + items.map(i => '<li>' + inline(i) + '</li>').join('') + '</ul>';
+      }
+      if (/^\d+\. /.test(b)) {
+        const items = b.split('\n').map(l => l.replace(/^\d+\. /, '').trim());
+        return '<ol>' + items.map(i => '<li>' + inline(i) + '</li>').join('') + '</ol>';
+      }
+      return '<p>' + inline(b.replace(/\n/g, ' ')) + '</p>';
+    }).join('\n');
+  };
+
+  (function () {
+    const slug = new URLSearchParams(location.search).get('slug');
+    const titleEl = document.getElementById('postTitle');
+    const metaEl = document.getElementById('postMeta');
+    const bodyEl = document.getElementById('postBody');
+
+    fetch('../content/insights.zh.json', { cache: 'no-cache' })
+      .then(r => r.json())
+      .then(async data => {
+        const items = data.items || [];
+        const post = items.find(p => p.slug === slug) || items[0];
+        if (!post) throw new Error('no posts');
+
+        document.title = post.title + ' | Anjiale';
+        const url = 'https://anjiale.ltd/insight.html?slug=' + encodeURIComponent(post.slug);
+        const can = document.querySelector('link[rel="canonical"]');
+        if (can) can.href = url;
+        const og = document.querySelector('meta[property="og:url"]');
+        if (og) og.setAttribute('content', url);
+        const desc = document.querySelector('meta[name="description"]');
+        if (desc) desc.setAttribute('content', post.excerpt || '');
+        const ogt = document.querySelector('meta[property="og:title"]');
+        if (ogt) ogt.setAttribute('content', post.title);
+        const ogd = document.querySelector('meta[property="og:description"]');
+        if (ogd) ogd.setAttribute('content', post.excerpt || '');
+
+        metaEl.textContent = post.meta || '';
+        titleEl.textContent = post.title || '';
+
+        let html;
+        if (window.marked && typeof window.marked.parse === 'function') {
+          html = window.marked.parse(post.body || '');
+        } else {
+          html = fallbackMd(post.body || '');
+        }
+        bodyEl.innerHTML = html;
+      })
+      .catch(() => {
+        titleEl.textContent = '没找到这篇';
+        bodyEl.innerHTML = '<p>这篇不在这里。<a href="insights.html">看全部笔记</a>。</p>';
+      });
+  })();
+</script>
+</body>
+</html>

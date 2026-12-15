@@ -1,0 +1,172 @@
+{
+  "items": [
+    {
+      "id": "film-roll",
+      "cat": "film",
+      "tag": "Film & bobinas",
+      "name": "Film impreso en bobina",
+      "image": "../assets/prod-roll-film.webp",
+      "alt": "Film para snack impreso en bobina, desenrollándose",
+      "blurb": "Film en bobina impreso en huecograbado para líneas de snack, líquido y polvo. Fabricado con su arte, cortado para su máquina y con el sellante ajustado a sus mordazas.",
+      "specs": [
+        {
+          "label": "Uso",
+          "value": "snack · líquido · polvo"
+        },
+        {
+          "label": "Estructura",
+          "value": "PET/PE · PET/AL/PE"
+        },
+        {
+          "label": "Impresión",
+          "value": "hasta 8 colores"
+        },
+        {
+          "label": "Ancho máx.",
+          "value": "500 mm"
+        },
+        {
+          "label": "MOQ",
+          "value": "flexible — según material"
+        }
+      ],
+      "cta": "quote.html?s=printed-roll-film"
+    },
+    {
+      "id": "cup-lid",
+      "cat": "film",
+      "tag": "Film & bobinas",
+      "name": "Tapas para vasos",
+      "image": "../assets/prod-cup-lid.webp",
+      "alt": "Bobina de tapa impresa para vasos de gelatina",
+      "blurb": "Film en bobina termosellable para vasos y bandejas — impreso y precortado a su troquel. Es el formato que llevamos más años fabricando.",
+      "specs": [
+        {
+          "label": "Vasos",
+          "value": "PET · PE · PS · PP"
+        },
+        {
+          "label": "Formato",
+          "value": "bobina o tapa precortada"
+        },
+        {
+          "label": "Uso",
+          "value": "gelatina · postre · salsa"
+        },
+        {
+          "label": "Ancho máx.",
+          "value": "500 mm"
+        }
+      ],
+      "cta": "quote.html?s=cup-lid-film"
+    },
+    {
+      "id": "spout-pouch",
+      "cat": "pouch",
+      "tag": "Bolsas y doypacks",
+      "name": "Doypack con boquilla",
+      "image": "../assets/prod-spout-pouch.webp",
+      "alt": "Doypack con boquilla para bebida de mango",
+      "blurb": "Para zumo, leche y bebidas. 120, 200 y 250 ml son las medidas estándar; boquilla, tapón e impresión son suyos.",
+      "specs": [
+        {
+          "label": "Capacidad",
+          "value": "120 / 200 / 250 ml"
+        },
+        {
+          "label": "Cierre",
+          "value": "boquilla + tapón"
+        },
+        {
+          "label": "Impresión",
+          "value": "a medida · 8 colores"
+        },
+        {
+          "label": "MOQ",
+          "value": "flexible — según material"
+        }
+      ],
+      "cta": "quote.html?s=spout-pouch"
+    },
+    {
+      "id": "flat-bottom",
+      "cat": "pouch",
+      "tag": "Bolsas y doypacks",
+      "name": "Fondo plano & fuelle lateral",
+      "image": "../assets/prod-flat-bottom.webp",
+      "alt": "Bolsas de fondo plano para café y frutos secos",
+      "blurb": "Café, frutos secos, secos. Aspecto kraft por fuera con barrera real por dentro — no papel haciendo de barrera.",
+      "specs": [
+        {
+          "label": "Capacidad",
+          "value": "250 g – 1 kg"
+        },
+        {
+          "label": "Acabado",
+          "value": "kraft · mate · brillo"
+        },
+        {
+          "label": "Válvula",
+          "value": "unidireccional, opcional"
+        },
+        {
+          "label": "MOQ",
+          "value": "flexible — según material"
+        }
+      ],
+      "cta": "quote.html?s=flat-bottom-bag"
+    },
+    {
+      "id": "sachet",
+      "cat": "film",
+      "tag": "Film & bobinas",
+      "name": "Film para sobres & sticks",
+      "image": "../assets/prod-stick-pack.webp",
+      "alt": "Film impreso para sobres de leche y bebidas monodosis",
+      "blurb": "Film de pequeño formato para leche, azúcar, café, salsa y polvo monodosis. Cortado al ancho de su máquina de sobres.",
+      "specs": [
+        {
+          "label": "Capacidad",
+          "value": "2 g – 30 g / 100–200 ml"
+        },
+        {
+          "label": "Formato",
+          "value": "sobre · stick · bobina"
+        },
+        {
+          "label": "Mandril",
+          "value": "76 mm estándar"
+        },
+        {
+          "label": "Ancho máx.",
+          "value": "500 mm"
+        }
+      ],
+      "cta": "quote.html?s=sachet-film"
+    },
+    {
+      "id": "machines",
+      "cat": "machine",
+      "tag": "Máquinas",
+      "name": "Líneas de llenado & sellado",
+      "image": "../assets/prod-filling-line.webp",
+      "alt": "Máquina vertical de envasado form-fill-seal",
+      "blurb": "Máquinas verticales, pesadoras y pillow para granulado, polvo y snacks — construidas con socios con los que trabajamos desde hace una década y probadas con el film.",
+      "specs": [
+        {
+          "label": "Tipo",
+          "value": "VFFS · pesadora · pillow"
+        },
+        {
+          "label": "Rendimiento",
+          "value": "30–120 envases/min"
+        },
+        {
+          "label": "Opciones",
+          "value": "codificado · N₂ · control de peso"
+        }
+      ],
+      "cta": "quote.html?s=filling-line"
+    }
+  ]
+}

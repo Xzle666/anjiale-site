@@ -14,9 +14,25 @@
 <meta property="og:image" content="https://anjiale.ltd/assets/film-family-branded.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=36">
+<link rel="stylesheet" href="assets/site.css?v=37">
+<link rel="alternate" hreflang="en" href="https://anjiale.ltd/insights.html">
+<link rel="alternate" hreflang="fr" href="https://anjiale.ltd/fr/insights.html">
+<link rel="alternate" hreflang="es" href="https://anjiale.ltd/es/insights.html">
+<link rel="alternate" hreflang="ar" href="https://anjiale.ltd/ar/insights.html">
+<link rel="alternate" hreflang="x-default" href="https://anjiale.ltd/insights.html">
 </head>
 <body>
+
+
+
+
+
+
+
+
+
+
+
 
 <nav id="nav">
   <div class="wrap nav-in">
@@ -28,6 +44,22 @@
       <a href="products.html" class="nav-hot" data-label="Products">Products</a>
       <a href="about.html">About</a>
       <a href="insights.html">Insights</a>
+      <!--LANGMENU-->
+      <div class="langmenu" id="langmenu">
+        <button class="langbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="langlist"><span>Language</span><i class="caret" aria-hidden="true"></i></button>
+        <ul class="langlist" id="langlist"><li><a href="/insights.html" hreflang="en" lang="en" class="cur" aria-current="page"><span>English</span><em>EN</em></a></li><li><a href="/fr/insights.html" hreflang="fr" lang="fr"><span>Français</span><em>FR</em></a></li><li><a href="/es/insights.html" hreflang="es" lang="es"><span>Español</span><em>ES</em></a></li><li><a href="/ar/insights.html" hreflang="ar" lang="ar"><span>العربية</span><em>AR</em></a></li></ul>
+      </div>
+      <script>
+      (function(){
+        var m = document.getElementById('langmenu'); if (!m) return;
+        var b = m.querySelector('.langbtn');
+        function set(open){ m.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); }
+        b.addEventListener('click', function(e){ e.stopPropagation(); set(!m.classList.contains('open')); });
+        document.addEventListener('click', function(e){ if (!m.contains(e.target)) set(false); });
+        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+      })();
+      </script>
+      <!--/LANGMENU-->
       <a href="quote.html" class="pill">Get a quote</a>
     </div>
   </div>

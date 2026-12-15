@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب عرض سعر — Anjiale</title>
+<meta name="description" content="Three steps, about two minutes. ثلاث خطوات، نحو دقيقتين. قل لنا الشكل والكمية، ونعود بسعر وتاريخ.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anjiale">
+<meta property="og:title" content="اطلب عرض سعر — Anjiale">
+<meta property="og:description" content="Three steps, about two minutes. ثلاث خطوات، نحو دقيقتين. قل لنا الشكل والكمية، ونعود بسعر وتاريخ.">
+<link rel="canonical" href="https://anjiale.ltd/ar/quote.html">
+<meta property="og:url" content="https://anjiale.ltd/ar/quote.html">
+<meta property="og:image" content="https://anjiale.ltd/assets/film-family-branded.jpg?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=37">
+<style>
+  /* ---------- page: quote ---------- */
+  .page-head{padding:48px 0 0}
+  .page-head h1{
+    font-family:var(--display);font-size:clamp(34px,4.4vw,60px);
+    line-height:1.02;letter-spacing:-.024em;font-weight:700;margin-top:18px;
+  }
+  .page-head .sub{margin-top:18px;font-size:18.5px;color:#3B352C;max-width:30em}
+
+  /* stepper */
+  .stepper{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:44px 0 42px}
+  .stepper .bar{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(23,20,16,.14)}
+  .stepper .bar span{display:block;height:100%;width:33.33%;background:var(--clay);transition:width .45s var(--ease)}
+  .st{padding-top:18px}
+  .st b{font-family:var(--display);font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+  .st span{display:block;font-family:var(--display);font-size:15.5px;font-weight:700;margin-top:5px;opacity:.42;transition:opacity .4s}
+  .st.on b{color:var(--clay)}
+  .st.on span{opacity:1}
+
+  /* layout */
+  .quote-layout{display:grid;grid-template-columns:1.28fr .72fr;gap:60px;align-items:start;padding-bottom:90px}
+  .panel{display:none}
+  .panel.on{display:block;animation:panel .45s var(--ease)}
+  @keyframes panel{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .fieldset-title{
+    font-family:var(--display);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin:0 0 4px;
+  }
+  .hint{font-size:13.5px;color:var(--muted);margin-top:8px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .chip{
+    border:1px solid rgba(23,20,16,.22);background:transparent;border-radius:999px;
+    padding:11px 18px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;
+    transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease);
+  }
+  .chip:hover{transform:translateY(-1px)}
+  .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  .drop{
+    border:1.5px dashed rgba(23,20,16,.28);border-radius:18px;
+    padding:28px 20px;text-align:center;margin-top:16px;
+    transition:border-color .35s var(--ease),background .35s var(--ease);
+  }
+  .drop:hover{border-color:var(--ink);background:rgba(235,223,202,.5)}
+  .drop b{display:block;font-family:var(--display);font-size:16px;font-weight:700;margin-bottom:5px}
+  .drop span{font-size:13.5px;color:var(--muted)}
+
+  .nav-btns{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:38px;flex-wrap:wrap}
+  .back{
+    background:none;border:0;font-family:inherit;font-size:15px;color:var(--muted);
+    cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:8px 0;
+  }
+  .back:hover{color:var(--ink)}
+  .nav-btns .pill{min-width:200px}
+
+  /* aside */
+  .aside{
+    background:var(--card);border-radius:26px;padding:30px 26px;
+    position:sticky;top:110px;
+    box-shadow:inset 0 0 0 1px rgba(23,20,16,.05);
+  }
+  .aside h4{
+    font-family:var(--display);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--muted);font-weight:700;margin-bottom:16px;
+  }
+  .aside ol{list-style:none;counter-reset:s}
+  .aside li{
+    counter-increment:s;position:relative;padding:11px 0 11px 30px;
+    font-size:15px;line-height:1.5;color:#3E382E;border-top:1px solid rgba(23,20,16,.1);
+  }
+  .aside li:first-child{border-top:0}
+  .aside li::before{
+    content:counter(s,decimal-leading-zero);position:absolute;left:0;top:11px;
+    font-family:var(--display);font-size:10.5px;letter-spacing:.1em;color:var(--clay);font-weight:700;
+  }
+  .aside .fee-note{
+    margin-top:20px;padding-top:18px;border-top:1px solid rgba(23,20,16,.14);
+    font-size:13.5px;line-height:1.55;color:#4E473B;
+  }
+  .aside .fee-note b{font-family:var(--display);color:var(--ink)}
+
+  @media (max-width:940px){
+    .quote-layout{grid-template-columns:1fr;gap:36px}
+    .aside{position:static;order:-1}
+    .stepper{gap:14px}
+    .st span{font-size:13.5px}
+    .nav-btns .pill{flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .panel.on{animation:none}
+    .stepper .bar span{transition:none}
+  }
+</style>
+<link rel="alternate" hreflang="en" href="https://anjiale.ltd/quote.html">
+<link rel="alternate" hreflang="fr" href="https://anjiale.ltd/fr/quote.html">
+<link rel="alternate" hreflang="es" href="https://anjiale.ltd/es/quote.html">
+<link rel="alternate" hreflang="ar" href="https://anjiale.ltd/ar/quote.html">
+<link rel="alternate" hreflang="x-default" href="https://anjiale.ltd/quote.html">
+</head>
+<body>
+
+
+
+
+
+
+
+
+
+
+
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand">Anjiale</a>
+    <button class="burger" id="burger" type="button" aria-label="افتح القائمة" aria-expanded="false" aria-controls="navlinks">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="navlinks">
+      <a href="products.html" class="nav-hot" data-label="المنتجات">المنتجات</a>
+      <a href="about.html">عن الشركة</a>
+      <a href="insights.html">ملاحظات</a>
+      <!--LANGMENU-->
+      <div class="langmenu" id="langmenu">
+        <button class="langbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="langlist"><span>اللغة</span><i class="caret" aria-hidden="true"></i></button>
+        <ul class="langlist" id="langlist"><li><a href="/quote.html" hreflang="en" lang="en"><span>English</span><em>EN</em></a></li><li><a href="/fr/quote.html" hreflang="fr" lang="fr"><span>Français</span><em>FR</em></a></li><li><a href="/es/quote.html" hreflang="es" lang="es"><span>Español</span><em>ES</em></a></li><li><a href="/ar/quote.html" hreflang="ar" lang="ar" class="cur" aria-current="page"><span>العربية</span><em>AR</em></a></li></ul>
+      </div>
+      <script>
+      (function(){
+        var m = document.getElementById('langmenu'); if (!m) return;
+        var b = m.querySelector('.langbtn');
+        function set(open){ m.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); }
+        b.addEventListener('click', function(e){ e.stopPropagation(); set(!m.classList.contains('open')); });
+        document.addEventListener('click', function(e){ if (!m.contains(e.target)) set(false); });
+        document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+      })();
+      </script>
+      <!--/LANGMENU-->
+      <a href="index.html" class="pill">رجوع إلى الموقع</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">عرض سعر · مجاني · بدون حساب</p>
+    <h1>ثلاث خطوات. نحو دقيقتين.</h1>
+    <p class="sub">كلما أعطيتنا تفصيلًا أكثر، كان الرد الأول أنفع. إن لم تعرف أمرًا بعد، تجاوزه — ونسأل نحن.</p>
+
+    <div class="stepper">
+      <div class="bar"><span id="fill"></span></div>
+      <div class="st on"><b>01</b><span>ما تحتاجه</span></div>
+      <div class="st"><b>02</b><span>المواصفات</span></div>
+      <div class="st"><b>03</b><span>التواصل</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap quote-layout">
+  <form id="qform" name="quote-request" method="POST" action="https://formspree.io/f/xljnbplj" novalidate>
+    <input type="hidden" name="form_source" value="three-step quote">
+    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+
+    <!-- step 1 -->
+    <section class="panel on">
+      <p class="fieldset-title">ماذا تشتري؟</p>
+      <div class="chips" data-group="category">
+        <button type="button" class="chip on" data-value="Film &amp; pouches">فيلم وأكياس</button>
+        <button type="button" class="chip" data-value="Filling line">خط تعبئة</button>
+        <button type="button" class="chip" data-value="Machine only">آلة فقط</button>
+        <button type="button" class="chip" data-value="Not sure yet">لم أحدد بعد</button>
+      </div>
+      <input type="hidden" name="category" id="f-category" value="Film &amp; pouches">
+
+      <div class="fld">
+        <label for="what">صف المنتج</label>
+        <textarea id="what" name="product" placeholder="مثال: 500 كغ أكياس كرافت واقفة، 250 غ، تشطيب مطفي، صمام أحادي"></textarea>
+      </div>
+      <p class="form-msg" id="err-what" hidden>صف ما تحتاج شراءه — سطر واحد يكفي.</p>
+
+      <div class="two">
+        <div class="fld">
+          <label for="qty">الكمية</label>
+          <input id="qty" name="quantity" type="text" placeholder="مثال: 500 كغ / 20,000 قطعة">
+        </div>
+        <div class="fld">
+          <label for="link">رابط (اختياري)</label>
+          <input id="link" name="reference" type="text" placeholder="1688 / Alibaba / your site">
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <span></span>
+        <button type="button" class="pill" data-next>متابعة <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- step 2 -->
+    <section class="panel">
+      <p class="fieldset-title">المواصفات — تجاوز ما لا تعرفه</p>
+
+      <div class="two">
+        <div class="fld">
+          <label for="struct">الخام / البنية</label>
+          <input id="struct" name="structure" type="text" placeholder="مثال: PET/AL/PE، ثلاث طبقات">
+        </div>
+        <div class="fld">
+          <label for="size">المقاس</label>
+          <input id="size" name="size" type="text" placeholder="e.g. 180 × 260 + 40 mm">
+        </div>
+      </div>
+
+      <div class="fld">
+        <label for="print">الطباعة</label>
+        <input id="print" name="printing" type="text" placeholder="بدون طباعة / تصميمك / تحتاج مساعدة في التصميم">
+      </div>
+
+      <div class="fld">
+        <label for="market">أين ستبيعه؟</label>
+        <input id="market" name="market" type="text" placeholder="الدولة — هذا يحدد قواعد التلامس مع الغذاء المطبقة في سوقك">
+      </div>
+
+      <div class="drop">
+        <b>تصميم أو صورة أو مرجع</b>
+        <span>لا رفع هنا — أرسل الملفات في ردك على بريدنا الأول. بهذا تبقى الاستمارة دقيقتين.</span>
+      </div>
+
+      <div class="nav-btns">
+        <button type="button" class="back" data-back>← رجوع</button>
+        <button type="button" class="pill" data-next>متابعة <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- step 3 -->
+    <section class="panel">
+      <p class="fieldset-title">إلى أين نرسل العرض؟</p>
+
+      <div class="two">
+        <div class="fld">
+          <label for="name">الاسم</label>
+          <input id="name" name="contact_name" type="text" placeholder="اسمك">
+        </div>
+        <div class="fld">
+          <label for="company">الشركة</label>
+          <input id="company" name="company" type="text" placeholder="الشركة">
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="fld">
+          <label for="country">الدولة</label>
+          <input id="country" name="country" type="text" placeholder="الدولة / الميناء">
+        </div>
+        <div class="fld">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@company.com">
+        </div>
+      </div>
+
+      <div class="fld">
+        <label for="wa">WhatsApp</label>
+        <input id="wa" name="whatsapp" type="tel" placeholder="+212 600 000 000">
+      </div>
+      <p class="fine" style="text-align:right;margin-top:8px">البريد أو واتساب — أحدهما يكفي. لواتساب، أضف رمز الدولة.</p>
+      <p class="form-msg" id="err-contact" style="text-align:right" hidden>اترك بريدًا إلكترونيًا أو رقم واتساب حتى نتمكن من الرد.</p>
+
+      <p class="fieldset-title" style="margin-top:22px">كيف يُشحن؟</p>
+      <div class="chips" data-group="ship">
+        <button type="button" class="chip on" data-value="Not sure yet">لم أحدد بعد</button>
+        <button type="button" class="chip" data-value="Sea">بحري</button>
+        <button type="button" class="chip" data-value="Air">جوي</button>
+        <button type="button" class="chip" data-value="Express">سريع</button>
+      </div>
+      <input type="hidden" name="ship" id="f-ship" value="Not sure yet">
+
+      <div class="fld">
+        <label for="msg">أي شيء آخر</label>
+        <textarea id="msg" name="remarks" placeholder="الموعد النهائي، السعر المستهدف، ما أخطأ في المرة الماضية…"></textarea>
+      </div>
+
+      <div class="nav-btns">
+        <button type="button" class="back" data-back>← رجوع</button>
+        <button type="submit" class="pill">أرسل الطلب <span>→</span></button>
+      </div>
+      <p class="form-msg" id="err-send" hidden>لم يتم الإرسال. حاول مرة أخرى، أو اكتب إلى  <a href="mailto:19107676076@163.com">19107676076@163.com</a>.</p>
+      <p class="hint" style="text-align:center">لا يُحتسب أي مبلغ ولا يُنشأ حساب. الرد خلال 24–48 ساعة.</p>
+    </section>
+
+  </form>
+
+  <!-- aside -->
+  <aside class="aside">
+    <h4>ما يحدث بعد ذلك</h4>
+    <ol>
+      <li>نقرأ الطلب ونسأل حتى ثلاثة أسئلة.</li>
+      <li>تحصل على سعر واحد: الفيلم والطباعة والتغليف والشحن.</li>
+      <li>توافق على العيّنة والعرض كتابيًا قبل الإنتاج.</li>
+      <li>صور وتقرير قبل إغلاق الحاوية.</li>
+    </ol>
+    <p class="fee-note">
+      أنت تشتري من المصنع، فلا هامش تجاري فوق السعر.
+      <b>أسطوانات الطباعة</b> لتصميم جديد تُحتسب مرة واحدة وتُسعَّر منفصلة؛ والعيّنات
+      تُحتسب بالتكلفة وتُخصم من أول طلب إنتاج.
+    </p>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="foot-brand">Anjiale · مصنع أكياس تغليف · آلات تعبئة · تشاوتشو، قوانغدونغ، الصين · منذ 2013</span>
+    <div class="foot-col">
+      <span class="foot-lab">البريد</span>
+      <a href="mailto:19107676076@163.com">19107676076@163.com</a>
+    </div>
+    <div class="foot-col">
+      <span class="foot-lab">WhatsApp</span>
+      <a href="https://wa.me/8619107676076" target="_blank" rel="noopener">+86 191 0767 6076 · Ezra Xie</a>
+      <a href="https://wa.me/8613923516966" target="_blank" rel="noopener">+86 139 2351 6966 · Mimi Wu</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 12);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- mobile menu ---- */
+  const burger = document.getElementById('burger');
+  const navlinks = document.getElementById('navlinks');
+  const setMenu = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'أغلق القائمة' : 'افتح القائمة');
+  };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 940) setMenu(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('menu-open')) return;
+    if (e.target.closest('#navlinks') || e.target.closest('#burger')) return;
+    setMenu(false);
+  });
+
+  const panels = [...document.querySelectorAll('.panel')];
+  const sts = [...document.querySelectorAll('.st')];
+  const fill = document.getElementById('fill');
+  let step = 1;
+
+  function go(n) {
+    step = Math.max(1, Math.min(3, n));
+    panels.forEach((p, i) => p.classList.toggle('on', i === step - 1));
+    sts.forEach((s, i) => s.classList.toggle('on', i < step));
+    fill.style.width = (step / 3 * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('[data-next]').forEach(b =>
+    b.addEventListener('click', () => go(step + 1)));
+  document.querySelectorAll('[data-back]').forEach(b =>
+    b.addEventListener('click', () => go(step - 1)));
+
+  document.querySelectorAll('.chips').forEach(g =>
+    g.addEventListener('click', (e) => {
+      const c = e.target.closest('.chip');
+      if (!c) return;
+      g.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+      c.classList.add('on');
+      const hidden = document.getElementById('f-' + g.dataset.group);
+      if (hidden) hidden.value = c.dataset.value || c.textContent.trim();
+    }));
+
+  /* ---- validation + Netlify Forms submit ---- */
+  const qform = document.getElementById('qform');
+  const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+  const what = document.getElementById('what');
+  const email = document.getElementById('email');
+  const wa = document.getElementById('wa');
+  const show = (id, on) => { const el = document.getElementById(id); if (el) el.hidden = !on; };
+  const okContact = () =>
+    emailRe.test(email.value.trim()) || (wa.value || '').replace(/\D/g, '').length >= 8;
+
+  what.addEventListener('input', () => show('err-what', false));
+  email.addEventListener('input', () => show('err-contact', false));
+  wa.addEventListener('input', () => show('err-contact', false));
+
+  qform.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const okWhat = what.value.trim().length > 0;
+    const okTouch = okContact();
+    show('err-what', !okWhat);
+    show('err-contact', !okTouch);
+    if (!okWhat) { go(1); what.focus(); return; }
+    if (!okTouch) { go(3); wa.focus(); return; }
+
+    const btn = qform.querySelector('button[type="submit"]');
+    const label = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = 'جارٍ الإرسال…';
+
+    try {
+      const res = await fetch(qform.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(qform)))
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || out.errors) throw new Error('formspree ' + res.status);
+
+      const done = document.createElement('div');
+      done.className = 'done';
+      done.innerHTML = `
+        <span class="tick" aria-hidden="true">✓</span>
+        <h3>وصل الطلب.</h3>
+        <p>يصلك رد خلال 24–48 ساعة، من شخص، مع حتى ثلاثة أسئلة ونطاق سعر مبدئي. لا يُحتسب أي مبلغ ولم يُنشأ أي حساب.</p>
+        <a class="pill" href="index.html">رجوع إلى الموقع</a>`;
+      qform.replaceWith(done);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = label;
+      show('err-send', true);
+    }
+  });
+</script>
+<script>
+  (function () {
+    var s = new URLSearchParams(location.search).get('s');
+    if (!s) return;
+    var map = {
+      'printed-roll-film': 'Printed roll film — ',
+      'cup-lid-film': 'Cup lidding film — ',
+      'spout-pouch': 'Stand-up spout pouch — ',
+      'barrier-film': 'Barrier / retort film — ',
+      'stand-up-pouch': 'Stand-up pouches — ',
+      'flat-bottom-bag': 'Flat-bottom / side-gusset bags — ',
+      'sachet-film': 'Sachet / stick film — ',
+      'filling-line': 'Filling & sealing line — '
+    };
+    var ta = document.getElementById('what');
+    if (ta && !ta.value) { ta.value = (map[s] || s); }
+  })();
+</script>
+</body>
+</html>
