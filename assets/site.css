@@ -53,7 +53,9 @@
     border-bottom-color:var(--line);
   }
   .nav-in{display:flex;align-items:center;justify-content:space-between;height:84px}
-  .brand{font-family:var(--display);font-size:21px;letter-spacing:.045em;font-weight:700;text-transform:uppercase}
+  .brand{display:flex;align-items:center;font-family:var(--display);font-size:21px;letter-spacing:.045em;font-weight:700;text-transform:uppercase}
+  .brand img{display:block;width:auto;height:38px}
+  @media (max-width:940px){.brand img{height:31px}}
   .links{display:flex;align-items:center;gap:30px}
   .links a:not(.pill){font-size:15.5px;opacity:.82;transition:opacity .3s}
   .links a:not(.pill):hover{opacity:1}
