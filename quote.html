@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://anjiale.ltd/assets/film-family-branded.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=27">
+<link rel="stylesheet" href="assets/site.css?v=36">
 <style>
   /* ---------- page: quote ---------- */
   .page-head{padding:48px 0 0}
@@ -120,9 +120,9 @@
       <span></span><span></span>
     </button>
     <div class="links" id="navlinks">
-      <a href="products.html" class="nav-hot">Products</a>
-      <a href="index.html#services">Services</a>
-      <a href="index.html#fee">Pricing</a>
+      <a href="products.html" class="nav-hot" data-label="Products">Products</a>
+      <a href="about.html">About</a>
+      <a href="about.html#services">Services</a>
       <a href="index.html" class="pill">Back to site</a>
     </div>
   </div>
@@ -244,7 +244,13 @@
           <input id="email" name="email" type="email" placeholder="you@company.com">
         </div>
       </div>
-      <p class="form-msg" id="err-email" hidden>Please add an email we can reply to.</p>
+
+      <div class="fld">
+        <label for="wa">WhatsApp</label>
+        <input id="wa" name="whatsapp" type="tel" placeholder="+212 600 000 000">
+      </div>
+      <p class="fine" style="text-align:left;margin-top:8px">Email or WhatsApp — one of the two is enough. For WhatsApp, add the country code.</p>
+      <p class="form-msg" id="err-contact" style="text-align:left" hidden>Please leave an email or a WhatsApp number so we can reply.</p>
 
       <p class="fieldset-title" style="margin-top:22px">How should it ship?</p>
       <div class="chips" data-group="ship">
@@ -364,20 +370,24 @@
   const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
   const what = document.getElementById('what');
   const email = document.getElementById('email');
+  const wa = document.getElementById('wa');
   const show = (id, on) => { const el = document.getElementById(id); if (el) el.hidden = !on; };
+  const okContact = () =>
+    emailRe.test(email.value.trim()) || (wa.value || '').replace(/\D/g, '').length >= 8;
 
   what.addEventListener('input', () => show('err-what', false));
-  email.addEventListener('input', () => show('err-email', false));
+  email.addEventListener('input', () => show('err-contact', false));
+  wa.addEventListener('input', () => show('err-contact', false));
 
   qform.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const okWhat = what.value.trim().length > 0;
-    const okMail = emailRe.test(email.value.trim());
+    const okTouch = okContact();
     show('err-what', !okWhat);
-    show('err-email', !okMail);
+    show('err-contact', !okTouch);
     if (!okWhat) { go(1); what.focus(); return; }
-    if (!okMail) { go(3); email.focus(); return; }
+    if (!okTouch) { go(3); wa.focus(); return; }
 
     const btn = qform.querySelector('button[type="submit"]');
     const label = btn.innerHTML;

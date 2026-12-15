@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://anjiale.ltd/assets/film-family-branded.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=27">
+<link rel="stylesheet" href="assets/site.css?v=36">
 </head>
 <body>
 
@@ -22,15 +22,13 @@
   <div class="wrap nav-in">
     <a href="#" class="brand">Anjiale</a>
     <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
-      <span></span> 
+      <span></span>
       <span></span>
     </button>
     <div class="links" id="navlinks">
-      <a href="products.html" class="nav-hot">Products</a>
-      <a href="#services">Capabilities</a>
-      <a href="#fee">Pricing</a>
+      <a href="products.html" class="nav-hot" data-label="Products">Products</a>
+      <a href="about.html">About</a>
       <a href="insights.html">Insights</a>
-      <a href="#faq">FAQ</a>
       <a href="quote.html" class="pill">Get a quote</a>
     </div>
   </div>
@@ -40,10 +38,10 @@
 <header class="hero" id="quote">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow"><span>Packaging bags &amp; packing machines</span> 
-      <span>Chaozhou, Guangdong</span> 
+      <p class="eyebrow"><span>Packaging bags &amp; packing machines</span>
+      <span>Chaozhou, Guangdong</span>
       <span>Since 2013</span></p>
-      <h1>One factory gate. <span class="soft">Every format behind it.</span></h1>
+      <h1><span class="h1-l1">One Partner.</span> <span class="h1-l2">Every Packaging Possibility.</span></h1>
       <p class="sub">
         Printed roll film, cup lids, pouches, sachets — and the filling line they run on.
         Made to your artwork in our plant and the plants we have run with for a decade,
@@ -79,9 +77,16 @@
         </div>
         <div class="fld">
           <label for="mail">Email</label>
-          <input id="mail" name="email" type="email" required placeholder="you@company.com">
+          <input id="mail" name="email" type="email" placeholder="you@company.com">
         </div>
       </div>
+
+      <div class="fld">
+        <label for="wa">WhatsApp</label>
+        <input id="wa" name="whatsapp" type="tel" placeholder="+212 600 000 000">
+      </div>
+      <p class="fine" style="text-align:left;margin-top:8px">Email or WhatsApp — one of the two is enough. For WhatsApp, add the country code.</p>
+      <p class="form-msg" id="err-contact" style="text-align:left" hidden>Please leave an email or a WhatsApp number so we can reply.</p>
 
       <button class="pill" type="submit">Get a free quote <span>→</span></button>
       <p class="fine">No account needed. A real person replies, usually within one working day.</p>
@@ -89,9 +94,29 @@
   </div>
 </header>
 
-<!-- ================= WHY ================= -->
-<section class="why">
-  <div class="wrap">
+<main class="wrap">
+
+  <!-- ================= FACTS ================= -->
+  <div class="facts">
+    <div class="fact">
+      <p class="k">Since</p>
+      <p class="v">2013</p>
+      <p>Thirteen years of buyer audits from Europe and the Middle East — on a checklist we still keep.</p>
+    </div>
+    <div class="fact">
+      <p class="k">Gravure</p>
+      <p class="v">8 colours</p>
+      <p>On a 500 mm web. Solvent and solventless lamination, slitting to your core and width.</p>
+    </div>
+    <div class="fact">
+      <p class="k">Margin</p>
+      <p class="v">None added</p>
+      <p>You buy from the plant that prints. Film and the machine it runs on are specified together.</p>
+    </div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <section class="why">
     <div>
       <p class="eyebrow">Why buyers come back</p>
       <h2>You are not buying film.<br><span class="soft">You are buying the spec behind it.</span></h2>
@@ -144,143 +169,58 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= CAPABILITIES ================= -->
-<section class="services" id="services">
-  <div class="wrap">
-    <p class="eyebrow">Capabilities</p>
-    <h2>Six formats, <span class="soft">one spec sheet.</span></h2>
-
-    <div class="grid3">
-      <div class="sv"><span class="n">01</span><h4>Printed roll film</h4>
-        <p>Gravure, up to 8 colours, 500 mm web. Snack, powder, liquid and frozen. Slit to your machine.</p></div>
-      <div class="sv"><span class="n">02</span><h4>Cup lidding film</h4>
-        <p>PET · PE · PS · PP lids for jelly, dessert and sauce cups — on roll or pre-cut to your die.</p></div>
-      <div class="sv"><span class="n">03</span><h4>Pouches &amp; bags</h4>
-        <p>Stand-up spout, flat-bottom, side-gusset, sachet and stick. From 120 ml to 5 kg.</p></div>
-      <div class="sv"><span class="n">04</span><h4>Filling &amp; sealing lines</h4>
-        <p>Vertical, pillow, sachet and cup-filling machines, built to our spec and trial-run with our film.</p></div>
-      <div class="sv"><span class="n">05</span><h4>Sampling &amp; pre-shipment QC</h4>
-        <p>Physical sample first, then a written report and photos before anything is loaded.</p></div>
-      <div class="sv"><span class="n">06</span><h4>Export &amp; consolidation</h4>
-        <p>Mixed formats, one container, one set of documents. FOB, CIF or DDP to your door.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= MONEY ================= -->
-<section class="money" id="how">
-  <div class="wrap">
-    <p class="eyebrow">How an order runs</p>
-    <h2>Nothing moves until you approve it.</h2>
-
-    <div class="steps">
-      <div class="step"><span class="n">01</span><b>Enquiry</b><span class="amt">$0</span>
-        <p>Artwork, a sample, or a photo of what you pack now. We answer with structure and a price range.</p></div>
-      <div class="step"><span class="n">02</span><b>Quote</b><span class="amt">$0</span>
-        <p>Film, printing, packing and freight to your port — one number, with a validity date.</p></div>
-      <div class="step"><span class="n">03</span><b>Production</b><span class="amt">Deposit</span>
-        <p>Deposit confirms the order and books press time. Press and lamination photos as it runs.</p></div>
-      <div class="step"><span class="n">04</span><b>Ship</b><span class="amt">Balance</span>
-        <p>Balance against the documents, after you have seen the inspection photos.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PRICING ================= -->
-<section class="fee" id="fee">
-  <div class="wrap fee-grid">
+  <!-- ================= WHO ================= -->
+  <section class="who">
     <div>
-      <p class="eyebrow">Pricing</p>
-      <h2>What sets the price.<br><span class="soft">Four things.</span></h2>
-      <p class="lead">
-        You buy from the plant that makes it, so there is no trading company margin
-        stacked on top of the factory price. What moves the number is the job itself.
-      </p>
-      <p class="note">
-        Send the four lines on the right and the quote comes back firm, in your currency,
-        with the date it holds until.
-      </p>
-    </div>
+      <p class="eyebrow">Who we work with</p>
+      <h2>Four buyers, <span class="soft">four different problems.</span></h2>
 
+      <div class="grid4">
+        <div class="wh"><b>Launching a product</b><p>You have the brand and the artwork. You need a film that seals and a line that keeps up.</p></div>
+        <div class="wh"><b>Adding output</b><p>Your line is the bottleneck. Machine first, then the film matched to it.</p></div>
+        <div class="wh"><b>A second source</b><p>The current film runs until it doesn't. We match the structure and keep your line up.</p></div>
+        <div class="wh"><b>First direct import</b><p>You have only bought through traders. We handle the export documents, you approve each step.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QC ================= -->
+  <section class="docs">
+    <h3>What we check before the container closes</h3>
+    <p>Every order leaves with the same four checks, whether it is one pallet of lids
+       or a mixed container:</p>
+    <ul>
+      <li>Seal strength and seal window, proven on a machine like the one it will run on —
+          not on a lab sample press.</li>
+      <li>Print registration and colour measured against the proof you approved.</li>
+      <li>COF and slip, so the film still runs at speed on your line after lamination.</li>
+      <li>A written report and photos of the finished pallets, sent before anything is loaded.</li>
+    </ul>
+  </section>
+
+  <!-- ================= DOCS ================= -->
+  <section class="docs">
+    <h3>Food-contact documents</h3>
+    <p>We do not hold FDA or EU 10/2011 certificates in our own name. What comes with a quote
+       is the written layer structure, the resin and film supplier declarations for those
+       materials, and a third-party migration test on your production sample arranged with
+       SGS or Intertek at cost — the report issued in your name, covering your market.</p>
+    <p class="small">If your market needs a certificate in the supplier's name, say so at the
+       quote stage and we will tell you straight away whether we can meet it.
+       <a href="products.html">The full document list is on the products page →</a></p>
+  </section>
+
+  <div class="pnote">
     <div>
-      <table>
-        <thead><tr><th>What</th><th>How it moves the price</th></tr></thead>
-        <tbody>
-          <tr><td>Structure</td><td>2 or 3 layers, sealant and barrier</td></tr>
-          <tr><td>Colours</td><td>up to 8 gravure; cylinders on new artwork are one-time</td></tr>
-          <tr><td>Web width</td><td>up to 500 mm</td></tr>
-          <tr><td>Quantity</td><td>flexible minimum; steps down with volume</td></tr>
-        </tbody>
-      </table>
-      <p class="note">Sampling is charged at cost and credited on the first production order.</p>
+      <h3>What we make, how it runs, what it costs.</h3>
+      <p>Six formats and the film behind them, the four steps of an order, and the four
+         things that set the price — on one page, no form needed.</p>
     </div>
+    <a class="pill" href="about.html">Capabilities &amp; pricing <span>→</span></a>
   </div>
-</section>
-
-<!-- ================= WHO ================= -->
-<section class="who">
-  <div class="wrap">
-    <p class="eyebrow">Who this is for</p>
-    <h2>Four buyers, <span class="soft">four different problems.</span></h2>
-
-    <div class="grid4">
-      <div class="wh"><b>Launching a product</b><p>You have the brand and the artwork. You need a film that seals and a line that keeps up.</p></div>
-      <div class="wh"><b>Adding output</b><p>Your line is the bottleneck. Machine first, then the film matched to it.</p></div>
-      <div class="wh"><b>A second source</b><p>The current film runs until it doesn't. We match the structure and keep your line up.</p></div>
-      <div class="wh"><b>First direct import</b><p>You have only bought through traders. We handle the export documents, you approve each step.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= FAQ ================= -->
-<section class="faq" id="faq">
-  <div class="wrap faq-grid">
-    <div>
-      <p class="eyebrow">Questions</p>
-      <h2>The short <span class="soft">answers.</span></h2>
-    </div>
-
-    <div>
-      <details open>
-        <summary>Are you a factory or a trading company?</summary>
-        <div class="ans"><div><p>A manufacturer. Our plant in Chaoan prints, laminates, slits and bag-makes;
-          cup lids, sachets and filling machines come from plants we have worked with for over a decade
-          and run to our own spec. One contract, one QC standard, one shipment.</p></div></div>
-      </details>
-      <details>
-        <summary>What is your MOQ?</summary>
-        <div class="ans"><div><p>Flexible, and set by the material rather than a fixed figure. Tell us the film
-          and the quantity and you get the real minimum with the price — not a number we then walk back.</p></div></div>
-      </details>
-      <details>
-        <summary>How long does production take?</summary>
-        <div class="ans"><div><p>It depends on the job: a plain lid film and an eight-colour three-layer laminate
-          do not run at the same speed. We quote the days together with the price, and flag anything on the
-          critical path.</p></div></div>
-      </details>
-      <details>
-        <summary>Can you match the film we run now?</summary>
-        <div class="ans"><div><p>Send five metres of running film or a finished pack. We reverse-engineer the
-          structure and test the seal on a machine like yours before we quote the bulk run.</p></div></div>
-      </details>
-      <details>
-        <summary>Do you have FDA or EU food-contact certification?</summary>
-        <div class="ans"><div><p>Not in our own name. What comes with a quote is the layer structure,
-          the resin and film supplier declarations, and a third-party migration test on your production
-          sample, arranged with SGS or Intertek at cost. If your market needs a certificate issued to
-          the supplier, tell us before we quote and we will say whether we can meet it.</p></div></div>
-      </details>
-      <details>
-        <summary>Do you ship to my country?</summary>
-        <div class="ans"><div><p>Air, sea and express, FOB, CIF or DDP to your door where that is available.
-          Documents and photos go out before the container leaves.</p></div></div>
-      </details>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer>
   <div class="wrap foot">
@@ -328,12 +268,10 @@
 
   /* ---- sequential reveal ---- */
   const targets = document.querySelectorAll(
+    '.facts .fact,' +
     '.why .eyebrow, .why h2, .why-img, .pt,' +
-    '.services .eyebrow, .services h2, .sv,' +
-    '.money .eyebrow, .money h2, .step,' +
-    '.fee .eyebrow, .fee h2, .fee .lead, .fee .note, .fee table,' +
     '.who .eyebrow, .who h2, .wh,' +
-    '.faq .eyebrow, .faq h2, .faq details'
+    '.docs h3, .docs p, .docs li, .pnote'
   );
 
   const groups = new Map();
@@ -358,9 +296,7 @@
     targets.forEach((el) => io.observe(el));
   }
 
-  /* ---- hero bag stack: per-bag hover only, no group motion ---- */
-  /* float animation is paused while the stack is off screen, so scrolling the
-     rest of the page does not keep six filtered layers animating */
+  /* ---- bag stack: float only while on screen ---- */
   const stack = document.querySelector('.why-img');
   if (stack && 'IntersectionObserver' in window) {
     new IntersectionObserver((entries) => {
@@ -371,8 +307,20 @@
   /* ---- quote form ---- */
   const qform = document.getElementById('qform');
 
+  const mailEl = document.getElementById('mail');
+  const waEl = document.getElementById('wa');
+  const errContact = document.getElementById('err-contact');
+  [mailEl, waEl].forEach(el => {
+    if (el) el.addEventListener('input', () => { errContact.hidden = true; });
+  });
+  const contactOk = () =>
+    /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(mailEl.value.trim()) ||
+    (waEl.value || '').replace(/\D/g, '').length >= 8;
+
   qform.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!contactOk()) { errContact.hidden = false; waEl.focus(); return; }
+    errContact.hidden = true;
     const btn = qform.querySelector('button[type="submit"]');
     const label = btn.innerHTML;
     btn.disabled = true;

@@ -57,6 +57,13 @@
   .links{display:flex;align-items:center;gap:30px}
   .links a:not(.pill){font-size:15.5px;opacity:.82;transition:opacity .3s}
   .links a:not(.pill):hover{opacity:1}
+  /* 桌面端：三个链接居中，品牌靠左、报价按钮独立靠右（只剩四项后这样做视觉更平衡） */
+  @media (min-width:941px){
+    .nav-in{position:relative;justify-content:center}
+    .brand{position:absolute;left:44px;top:50%;translate:0 -50%}
+    .links{gap:36px}
+    .links .pill{position:absolute;right:44px;top:50%;translate:0 -50%}
+  }
   .pill{
     display:inline-flex;align-items:center;justify-content:center;gap:10px;
     background:var(--ink);color:var(--bg);border:0;cursor:pointer;
@@ -72,13 +79,20 @@
   .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:start}
   h1{
     font-family:var(--display);font-stretch:normal;
-    font-size:clamp(40px,4.8vw,72px);line-height:1.0;
+    font-size:clamp(40px,5.2vw,80px);line-height:1.0;
     letter-spacing:-.025em;font-weight:700;margin-top:22px;
     text-wrap:balance;
   }
   h1 .soft{font-weight:400;color:#463E34}
-  .sub{font-size:20px;line-height:1.55;color:#3B352C;margin-top:26px;max-width:25em}
-  .trust{list-style:none;display:flex;gap:22px;margin-top:32px;flex-wrap:wrap}
+  /* 首页 hero 标题：短句定调 + 小一号的副标题式第二行 */
+  h1 .h1-l1{display:block;text-wrap:balance}
+  h1 .h1-l2{
+    display:block;font-weight:400;color:#463E34;
+    font-size:.6em;line-height:1.12;letter-spacing:-.012em;
+    margin-top:.34em;
+  }
+  .sub{font-size:20px;line-height:1.55;color:#3B352C;margin-top:22px;max-width:25em}
+  .trust{list-style:none;display:flex;gap:26px;margin-top:28px;flex-wrap:wrap}
   .trust li{
     font-family:var(--display);font-size:12.5px;letter-spacing:.08em;
     text-transform:uppercase;color:var(--muted);font-weight:600;
@@ -293,23 +307,48 @@
   footer .foot a{border-bottom:1px solid rgba(23,20,16,.3);padding-bottom:1px}
   footer .foot a:hover{border-color:var(--ink)}
 
-  /* 导航 Products 呼吸提示 */
-  .links a.nav-hot{display:flex;align-items:center;gap:8px;position:relative}
+  /* 导航 Products：把整个词看成一块，外轮廓一圈圈往外荡开变浅（字本身不变色） */
+  /* 做法：外层给词加粗描边（把字母之间的缝连成一条轮廓），内层用背景色描边把中间挖空，只剩 1px 轮廓 */
+  .links a.nav-hot{
+    display:inline-block;position:relative;line-height:1;z-index:0;
+  }
+  .links a.nav-hot::before,
+  .links a.nav-hot::after{
+    content:attr(data-label);
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    white-space:nowrap;line-height:1;color:transparent;
+    pointer-events:none;
+  }
   .links a.nav-hot::before{
-    content:"";flex:0 0 6px;width:6px;height:6px;border-radius:50%;
-    background:var(--clay);transform-origin:center;
-    animation:hotDot 2.8s var(--ease) infinite;
+    -webkit-text-stroke:2.4px #FFFFFF;opacity:0;z-index:-2;
+    animation:hotRingOuter 2.6s cubic-bezier(.3,.6,.35,1) infinite;
   }
   .links a.nav-hot::after{
-    content:"";position:absolute;left:0;top:calc(50% - 3px);
-    width:6px;height:6px;border-radius:50%;background:var(--clay);opacity:0;
-    animation:hotRing 2.8s var(--ease) infinite;pointer-events:none;
+    -webkit-text-stroke:0 var(--bg);opacity:1;z-index:-1;
+    animation:hotRingInner 2.6s cubic-bezier(.3,.6,.35,1) infinite;
   }
-  @keyframes hotDot{0%,100%{transform:scale(.82);opacity:.5}50%{transform:scale(1.12);opacity:1}}
-  @keyframes hotRing{0%{transform:scale(1);opacity:.42}65%{transform:scale(3.1);opacity:0}100%{opacity:0}}
+  @keyframes hotRingOuter{
+    0%{-webkit-text-stroke-width:2.6px;opacity:0}
+    14%{-webkit-text-stroke-width:4.6px;opacity:1}
+    40%{-webkit-text-stroke-width:8.4px;opacity:.82}
+    74%{-webkit-text-stroke-width:12.4px;opacity:0}
+    100%{-webkit-text-stroke-width:12.4px;opacity:0}
+  }
+  @keyframes hotRingInner{
+    0%{-webkit-text-stroke-width:0px}
+    14%{-webkit-text-stroke-width:1.1px}
+    40%{-webkit-text-stroke-width:4.9px}
+    74%{-webkit-text-stroke-width:8.9px}
+    100%{-webkit-text-stroke-width:8.9px}
+  }
   @media (prefers-reduced-motion:reduce){
-    .links a.nav-hot::before,.links a.nav-hot::after{animation:none}
-    .links a.nav-hot::before{opacity:.9}
+    .links a.nav-hot{animation:none}
+    .links a.nav-hot::before,.links a.nav-hot::after{animation:none;opacity:0}
+  }
+  /* 手机抽屉里不跑这个动效，行高恢复常态，保证每个菜单项等高 */
+  @media (max-width:940px){
+    .links a.nav-hot{animation:none;line-height:inherit}
+    .links a.nav-hot::before,.links a.nav-hot::after{display:none}
   }
   .done{
     display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
@@ -488,6 +527,37 @@
     .foot-lab{font-size:11px;margin-bottom:2px}
     footer .foot a{display:inline-block;padding:9px 0 8px;line-height:1.3}
   }
+  /* inline links inside copy (about page, faq answers) */
+  .docs p a,.faq .ans a{
+    border-bottom:1px solid rgba(23,20,16,.35);padding-bottom:1px;
+  }
+  .docs p a:hover,.faq .ans a:hover{border-bottom-color:var(--ink)}
+
+  /* a page whose first block is a section (no facts strip) needs air under the head */
+  .page-head + main > section:first-child{padding-top:46px}
+
+  @media (max-width:560px){
+    /* single-column cards: drop the side padding so text lines up with the section heading */
+    .sv{padding:26px 0 28px}
+    .wh{padding:22px 0 24px}
+    .step{padding:24px 0 26px}
+    .fact{padding:20px 0 20px}
+
+    /* pricing table: label over value instead of two squeezed columns */
+    .fee table{margin-top:8px}
+    .fee thead{display:none}
+    .fee table,.fee tbody,.fee tr,.fee td{display:block}
+    .fee tr{padding:14px 0;border-bottom:1px solid var(--line)}
+    .fee td{border:0;padding:0}
+    .fee td:first-child{
+      font-family:var(--display);font-size:11px;letter-spacing:.12em;
+      text-transform:uppercase;color:var(--muted);font-weight:600;
+    }
+    .fee td:last-child{
+      text-align:left;font-size:17px;line-height:1.45;margin-top:5px;letter-spacing:-.005em;
+    }
+  }
+
   /* eyebrow segments: keep each part on one line, dots travel with the next part */
   .eyebrow span{white-space:nowrap}
   .eyebrow span+span::before{content:" · "}
