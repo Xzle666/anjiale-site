@@ -211,7 +211,19 @@
   details p{font-size:16px;line-height:1.62;color:#3E382E;margin-top:12px;max-width:40em}
 
   footer{padding:0 0 60px}
-  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+  .foot{
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+    column-gap:56px;row-gap:18px;align-items:start;
+    padding-top:26px;border-top:1px solid var(--line);
+    font-size:13.5px;line-height:1.6;color:var(--muted);
+  }
+  .foot-brand{max-width:32em}
+  .foot-col{display:flex;flex-direction:column;gap:6px}
+  .foot-lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.62}
+  .foot-note{opacity:.78}
+  @media (max-width:940px){
+    .foot{grid-template-columns:1fr;column-gap:0;row-gap:22px}
+  }
 
   @media (max-width:940px){
     .wrap{padding:0 24px}
@@ -280,6 +292,25 @@
   .form-msg a{color:inherit;text-decoration:underline;text-underline-offset:3px}
   footer .foot a{border-bottom:1px solid rgba(23,20,16,.3);padding-bottom:1px}
   footer .foot a:hover{border-color:var(--ink)}
+
+  /* 导航 Products 呼吸提示 */
+  .links a.nav-hot{display:flex;align-items:center;gap:8px;position:relative}
+  .links a.nav-hot::before{
+    content:"";flex:0 0 6px;width:6px;height:6px;border-radius:50%;
+    background:var(--clay);transform-origin:center;
+    animation:hotDot 2.8s var(--ease) infinite;
+  }
+  .links a.nav-hot::after{
+    content:"";position:absolute;left:0;top:calc(50% - 3px);
+    width:6px;height:6px;border-radius:50%;background:var(--clay);opacity:0;
+    animation:hotRing 2.8s var(--ease) infinite;pointer-events:none;
+  }
+  @keyframes hotDot{0%,100%{transform:scale(.82);opacity:.5}50%{transform:scale(1.12);opacity:1}}
+  @keyframes hotRing{0%{transform:scale(1);opacity:.42}65%{transform:scale(3.1);opacity:0}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){
+    .links a.nav-hot::before,.links a.nav-hot::after{animation:none}
+    .links a.nav-hot::before{opacity:.9}
+  }
   .done{
     display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
     background:var(--card);border-radius:30px;padding:54px 32px;
